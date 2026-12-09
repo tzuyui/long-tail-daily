@@ -1,0 +1,16 @@
+{
+  "name": "long-tail-daily-data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CoinGecko / GeckoTerminal data layer for the Solana long-tail daily brief. Zero third-party dependencies.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "sample": "node scripts/generate-sample.js",
+    "smoke": "node scripts/smoke.js",
+    "live": "node scripts/fetch-live.js"
+  }
+}

@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Tail Daily — Solana Long-Tail Market Brief</title>
+<meta name="description" content="A one-page visual daily brief on Solana long-tail markets: narrative sector rotation, new-pool survival, and a 1080x1350 shareable poster.">
+<meta name="color-scheme" content="dark">
+<style>
+/* ============================================================
+   Long Tail Daily — design system, per DESIGN.md (Linear).
+   Near-black canvas #010102, four-step surface ladder, 1px
+   hairlines, light-gray ink. One chromatic accent: lavender-blue
+   #5e6ad2 (brand mark, primary CTA, focus ring, link emphasis,
+   and the "gaining" data mark). No atmospheric gradients, no
+   drop shadows, no second accent — polarity is carried by sign
+   and by lavender vs. neutral gray.
+   Type: open-source substitutes for Linear Display/Text/Mono —
+   Inter (500/600) and JetBrains Mono (400), system fallbacks.
+   ============================================================ */
+:root{
+  /* surfaces */
+  --canvas:#010102;
+  --surface-1:#0f1011;
+  --surface-2:#141516;
+  --surface-3:#18191a;
+  --surface-4:#191a1b;
+  --hairline:#23252a;
+  --hairline-strong:#34343a;
+  --hairline-tertiary:#3e3e44;
+
+  /* ink */
+  --ink:#f7f8f8;
+  --ink-muted:#d0d6e0;
+  --ink-subtle:#8a8f98;
+  --ink-tertiary:#62666d;
+
+  /* accent + semantic */
+  --primary:#5e6ad2;
+  --primary-hover:#828fff;
+  --primary-focus:#5e69d1;
+  --brand-secure:#7a7fad;
+  --success:#27a644;
+
+  /* data polarity — single hue, sign carries the direction */
+  --gain:#828fff;
+  --loss:#8a8f98;
+
+  /* shape */
+  --r-xs:4px;
+  --r-sm:6px;
+  --r-md:8px;
+  --r-lg:12px;
+  --r-xl:16px;
+  --r-pill:9999px;
+  --radius:var(--r-lg);
+  --radius-sm:var(--r-sm);
+
+  /* type */
+  --sans:"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --wrap:1280px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--canvas);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  font-weight:400;
+  line-height:1.5;
+  letter-spacing:-.05px;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:rgba(94,106,210,.45);color:#fff}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;color:var(--ink)}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.mono{font-family:var(--mono);font-size:13px}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.4px;
+  text-transform:uppercase;color:var(--ink-subtle);
+}
+
+/* ---------- top nav ---------- */
+header.masthead{
+  position:sticky;top:0;z-index:40;height:56px;
+  background:var(--canvas);border-bottom:1px solid var(--hairline);
+}
+.masthead .row{display:flex;align-items:center;gap:16px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{
+  width:24px;height:24px;border-radius:var(--r-sm);flex:none;
+  background:var(--primary);border:1px solid var(--hairline-strong);
+  display:grid;place-items:center;
+}
+.mark svg{display:block}
+.brand-name{font-weight:600;font-size:14px;letter-spacing:-.1px}
+.brand-sub{color:var(--ink-subtle);font-size:12px}
+.masthead .spacer{flex:1 1 auto}
+.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{
+  font-family:var(--mono);font-size:12px;letter-spacing:0;
+  padding:2px 8px;border-radius:var(--r-pill);
+  border:1px solid var(--hairline);color:var(--ink-muted);background:var(--surface-2);
+  white-space:nowrap;
+}
+.badge.live{color:var(--ink-muted)}
+.badge.live::before{
+  content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--success);margin-right:6px;vertical-align:middle;
+}
+.badge.sample{color:var(--ink-muted);border-style:dashed;border-color:var(--hairline-tertiary)}
+nav.sections{display:flex;gap:2px;flex-wrap:wrap}
+nav.sections a{
+  text-decoration:none;color:var(--ink-subtle);font-size:14px;
+  padding:6px 10px;border-radius:var(--r-sm);
+  transition:background .16s ease,color .16s ease;
+}
+nav.sections a:hover{color:var(--ink);background:var(--surface-2)}
+
+/* ---------- hero ---------- */
+.hero{padding:96px 0 8px}
+.hero .edition{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.hero h1{
+  font-size:clamp(32px,4.4vw,56px);line-height:1.1;font-weight:600;
+  letter-spacing:-.032em;max-width:26ch;color:var(--ink);
+}
+.hero .lede{margin:20px 0 0;color:var(--ink-muted);max-width:76ch;font-size:18px;line-height:1.5;letter-spacing:-.1px}
+.hero .lede b{color:var(--ink);font-weight:600}
+
+/* ---------- KPI strip ---------- */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:40px 0 0}
+.kpi{
+  position:relative;padding:24px 20px 20px;border-radius:var(--r-lg);
+  background:var(--surface-1);border:1px solid var(--hairline);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.kpi .k-label{font-family:var(--mono);font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-subtle);display:block}
+.kpi .k-value{display:block;margin:12px 0 8px;font-size:32px;font-weight:600;letter-spacing:-.03em;line-height:1.05;color:var(--ink)}
+.kpi .k-value.sm{font-size:19px;letter-spacing:-.01em;line-height:1.25}
+.kpi .k-foot{font-size:14px;color:var(--ink-muted);display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+.kpi .k-note{color:var(--ink-subtle);font-size:12px}
+.pos{color:var(--gain)}
+.neg{color:var(--loss)}
+.flat{color:var(--ink-muted)}
+
+/* ---------- sections ---------- */
+section.block{padding:96px 0 0}
+.sec-head{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.sec-idx{font-family:var(--mono);font-size:13px;color:var(--primary-hover);letter-spacing:.4px;padding-bottom:6px}
+.sec-head h2{font-size:28px;line-height:1.2;letter-spacing:-.6px}
+.sec-head .sec-sub{color:var(--ink-muted);font-size:16px;max-width:72ch;margin:8px 0 0}
+.sec-head .sec-sub code{font-family:var(--mono);font-size:13px;color:var(--ink-muted);background:var(--surface-1);border:1px solid var(--hairline);padding:1px 6px;border-radius:var(--r-xs)}
+.sec-head .spacer{flex:1 1 auto}
+
+.card{
+  border:1px solid var(--hairline);border-radius:var(--r-lg);
+  background:var(--surface-1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+  padding:24px;
+}
+.card + .card{margin-top:16px}
+.card-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.card-title{font-size:14px;font-weight:600;color:var(--ink)}
+.card-title .dim{color:var(--ink-subtle);font-weight:400}
+.card-head .spacer{flex:1 1 auto}
+
+/* window tabs — pill toggle, selected = surface lift */
+.seg{display:inline-flex;padding:2px;border:1px solid var(--hairline);border-radius:var(--r-pill);background:var(--canvas)}
+.seg button{
+  appearance:none;border:0;background:transparent;color:var(--ink-subtle);
+  font:500 14px/1 var(--sans);padding:6px 14px;border-radius:var(--r-pill);cursor:pointer;
+  transition:background .16s ease,color .16s ease;
+}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink)}
+.seg button:focus-visible,.chip:focus-visible,.btn:focus-visible,nav.sections a:focus-visible{
+  outline:2px solid var(--primary-focus);outline-offset:2px;outline-opacity:.5;
+}
+
+/* chart plumbing */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart svg text{font-family:var(--sans)}
+.chart svg .mono{font-family:var(--mono)}
+.tip{
+  position:absolute;z-index:20;pointer-events:none;opacity:0;
+  transform:translate(-50%,-100%) translateY(-10px);
+  min-width:200px;padding:12px;border-radius:var(--r-md);
+  background:var(--surface-3);border:1px solid var(--hairline-strong);
+  font-size:14px;line-height:1.45;transition:opacity .12s ease;
+}
+.tip.on{opacity:1}
+.tip .t-head{font-family:var(--mono);font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-subtle);margin-bottom:8px}
+.tip .t-row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.tip .t-row span:last-child{font-variant-numeric:tabular-nums}
+.tip .t-name{display:inline-flex;align-items:center;gap:7px}
+.swatch{width:8px;height:8px;border-radius:var(--r-xs);display:inline-block;flex:none}
+
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 16px}
+.chip{
+  appearance:none;cursor:pointer;font:500 14px/1 var(--sans);
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 12px;border-radius:var(--r-sm);
+  border:1px solid var(--hairline);background:var(--surface-1);color:var(--ink-muted);
+  transition:opacity .16s ease,border-color .16s ease,color .16s ease;
+}
+.chip:hover{color:var(--ink);border-color:var(--hairline-strong)}
+.chip[aria-pressed="false"]{opacity:.38}
+.chip .swatch{width:9px;height:9px;border-radius:50%}
+
+.readnote{
+  margin:16px 0 2px;padding:12px 14px;border-radius:var(--r-md);
+  background:var(--canvas);border:1px solid var(--hairline);
+  color:var(--ink-muted);font-size:14px;line-height:1.55;
+}
+.readnote b{color:var(--ink);font-weight:600}
+.readnote .k,.callout .k,.empty .e-k{
+  font-family:var(--mono);font-size:12px;letter-spacing:.4px;text-transform:uppercase;
+  color:var(--ink-subtle);display:block;margin-bottom:6px;
+}
+
+/* honest empty state — used wherever history is not yet archived */
+.empty{
+  margin:8px 0 16px;padding:32px 24px;border-radius:var(--r-lg);
+  border:1px dashed var(--hairline-strong);background:var(--canvas);text-align:center;
+}
+.empty .e-k{color:var(--ink-muted)}
+.empty .e-title{margin:0 0 8px;font-size:22px;font-weight:500;letter-spacing:-.4px;color:var(--ink)}
+.empty .e-body{margin:0 auto;max-width:66ch;color:var(--ink-muted);font-size:16px}
+.empty .e-meta{margin:12px auto 0;max-width:66ch;color:var(--ink-subtle);font-size:12px;font-family:var(--mono)}
+
+/* caliber / anomaly warning — surface lift, accent edge, no second hue */
+.callout{
+  margin:16px 0 2px;padding:14px 16px;border-radius:var(--r-md);
+  border:1px solid var(--hairline-strong);border-left:2px solid var(--primary);
+  background:var(--surface-2);
+  color:var(--ink-muted);font-size:14px;line-height:1.6;
+}
+.callout .k{color:var(--ink)}
+.callout b{color:var(--ink);font-weight:600}
+.callout code{font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--surface-3);border:1px solid var(--hairline);padding:1px 5px;border-radius:var(--r-xs)}
+.basis{margin:12px 0 0;color:var(--ink-subtle);font-size:12px;line-height:1.6}
+.basis b{color:var(--ink-muted);font-weight:600}
+.basis code{font-family:var(--mono);color:var(--ink-muted)}
+
+/* observed-pool distribution (snapshot, not survival) */
+.dist{margin:16px 0 2px;display:grid;gap:10px}
+.dist-row{display:grid;grid-template-columns:160px minmax(60px,1fr) 96px 92px 92px;gap:12px;align-items:center;font-size:14px}
+.dist-row .d-name{color:var(--ink)}
+.dist-row .d-num{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-muted)}
+.dist-track{height:6px;border-radius:var(--r-pill);background:var(--surface-3);overflow:hidden}
+.dist-track i{display:block;height:100%;border-radius:var(--r-pill);background:var(--primary)}
+.dist-head{color:var(--ink-subtle);font-family:var(--mono);font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+.buckets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:16px 0 2px}
+.bucket{border:1px solid var(--hairline);border-radius:var(--r-md);padding:12px;background:var(--canvas)}
+.bucket .b-label{font-family:var(--mono);font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-subtle);display:block}
+.bucket .b-val{display:block;margin:8px 0 2px;font-size:22px;font-weight:500;letter-spacing:-.4px;color:var(--ink)}
+.bucket .b-sub{font-size:12px;color:var(--ink-subtle)}
+
+/* tables */
+.tablewrap{overflow-x:auto;margin-top:16px}
+table.data{width:100%;border-collapse:collapse;font-size:14px}
+table.data th,table.data td{padding:10px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--hairline)}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data thead th{
+  font-family:var(--mono);font-size:12px;letter-spacing:.4px;text-transform:uppercase;
+  color:var(--ink-subtle);font-weight:400;border-bottom-color:var(--hairline-strong);
+}
+table.data tbody tr:hover{background:var(--surface-2)}
+table.data tbody tr:last-child td{border-bottom:0}
+table.data td.total{color:var(--ink);font-weight:600}
+.mini-bar{display:inline-block;vertical-align:middle;height:6px;border-radius:var(--r-pill);background:var(--surface-3);width:74px;margin-right:8px;overflow:hidden}
+.mini-bar i{display:block;height:100%;border-radius:var(--r-pill)}
+
+/* poster */
+.poster-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px;align-items:start}
+.poster-frame{
+  position:relative;border-radius:var(--r-xl);overflow:hidden;
+  border:1px solid var(--hairline-strong);background:var(--canvas);
+}
+.poster-frame canvas{display:block;width:100%;height:auto;aspect-ratio:1080/1350}
+.poster-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.poster-side h3{font-size:22px;font-weight:500;letter-spacing:-.4px;margin-bottom:8px}
+.poster-side p{color:var(--ink-muted);margin:0 0 16px;max-width:60ch}
+.spec{list-style:none;margin:0 0 24px;padding:0;border:1px solid var(--hairline);border-radius:var(--r-md);overflow:hidden}
+.spec li{display:flex;justify-content:space-between;gap:14px;padding:10px 14px;font-size:14px;border-bottom:1px solid var(--hairline);background:var(--canvas)}
+.spec li:last-child{border-bottom:0}
+.spec li span:first-child{color:var(--ink-subtle);font-family:var(--mono);font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+
+.btn{
+  appearance:none;cursor:pointer;font:500 14px/1 var(--sans);
+  display:inline-flex;align-items:center;gap:8px;min-height:40px;
+  padding:8px 14px;border-radius:var(--r-md);border:1px solid transparent;
+  background:var(--primary);color:#fff;
+  transition:background .14s ease,transform .12s ease;
+}
+.btn:hover{background:var(--primary-hover)}
+.btn:active{background:var(--primary-focus);transform:translateY(1px)}
+.btn.ghost{background:var(--surface-1);color:var(--ink);border-color:var(--hairline)}
+.btn.ghost:hover{background:var(--surface-2);border-color:var(--hairline-strong)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toast{font-family:var(--mono);font-size:12px;color:var(--ink-muted);opacity:0;transition:opacity .2s ease}
+.toast.on{opacity:1}
+
+/* archive */
+.archive{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.edition{
+  padding:24px;border-radius:var(--r-lg);
+  border:1px solid var(--hairline);background:var(--surface-1);
+  display:flex;flex-direction:column;gap:10px;min-height:140px;
+}
+.edition.current{background:var(--surface-2);border-color:var(--hairline-strong)}
+.edition .e-date{font-family:var(--mono);font-size:13px}
+.edition .e-state{font-family:var(--mono);font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-subtle)}
+.edition.current .e-state{color:var(--primary-hover)}
+.edition .e-body{color:var(--ink-muted);font-size:14px;line-height:1.55}
+.edition .e-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-subtle)}
+.edition .e-link{color:var(--ink-muted);text-decoration:none;border-bottom:1px dashed var(--hairline-strong)}
+.edition .e-link:hover{color:var(--ink)}
+
+/* footer */
+footer.foot{margin-top:96px;border-top:1px solid var(--hairline);padding:64px 0 64px;color:var(--ink-subtle);font-size:12px}
+.foot-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:32px}
+.foot h4{margin:0 0 12px;font-family:var(--mono);font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-subtle);font-weight:400}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{padding:5px 0;display:flex;gap:8px;align-items:baseline;line-height:1.5}
+.foot b{color:var(--ink-muted);font-weight:600}
+.foot code{font-family:var(--mono);font-size:12px;color:var(--ink-muted);background:var(--surface-1);border:1px solid var(--hairline);padding:1px 6px;border-radius:var(--r-xs)}
+.foot .fine{margin-top:32px;padding-top:16px;border-top:1px solid var(--hairline);color:var(--ink-tertiary);display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.disclaimer{color:var(--ink-subtle)}
+
+.fade{animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+@media (max-width:1080px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .poster-grid{grid-template-columns:1fr}
+  .poster-frame{max-width:380px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .buckets{grid-template-columns:repeat(3,minmax(0,1fr))}
+  header.masthead{height:auto}
+  .masthead .row{height:auto;padding:12px 0;flex-wrap:wrap}
+}
+@media (max-width:768px){
+  nav.sections{display:none}
+  .hero{padding-top:48px}
+  section.block{padding-top:64px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .buckets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dist-row{grid-template-columns:120px minmax(40px,1fr) 72px 76px;gap:8px}
+  .dist-row .d-hide{display:none}
+}
+@media (max-width:480px){
+  .wrap{padding:0 18px}
+  .kpis{grid-template-columns:1fr}
+  .kpi .k-value{font-size:26px}
+  .foot-grid{grid-template-columns:1fr}
+  .hero h1{font-size:32px;letter-spacing:-.02em}
+  /* keep chart type legible: scroll inside the card instead of shrinking to illegibility */
+  .chart{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  .chart svg{min-width:640px}
+  .chart::after{content:"scroll →";position:sticky;left:0;display:block;font-family:var(--mono);font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-tertiary);padding-top:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="#top" aria-label="Long Tail Daily">
+        <span class="mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M2 12.5C5.2 12.5 6.4 3.5 9.4 3.5C11.4 3.5 12.2 6 14 6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="14" cy="6" r="1.6" fill="#828fff"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Long Tail Daily</span><br>
+          <span class="brand-sub">Solana long-tail market brief</span>
+        </span>
+      </a>
+      <span class="spacer"></span>
+      <nav class="sections" aria-label="Sections">
+        <a href="#numbers">Numbers</a>
+        <a href="#rotation">Rotation</a>
+        <a href="#survival">Survival</a>
+        <a href="#poster">Poster</a>
+        <a href="#archive">Archive</a>
+        <a href="#method">Method</a>
+      </nav>
+      <div class="badges" id="badges">
+        <span class="badge" id="b-edition">No. —</span>
+        <span class="badge" id="b-date">—</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO / AUTO TAKEAWAY ============ -->
+  <div class="wrap hero fade" id="numbers">
+    <div class="edition">
+      <span class="eyebrow" id="hero-eyebrow">Auto takeaway</span>
+      <span class="badge" id="hero-window">—</span>
+      <span class="badge" id="b-source">—</span>
+    </div>
+    <h1 id="takeaway">—</h1>
+    <p class="lede" id="lede">—</p>
+    <div class="callout" id="hero-anomaly" hidden></div>
+
+    <div class="kpis" id="kpis" aria-label="Headline numbers"></div>
+  </div>
+
+  <!-- ============ 01 SECTOR ROTATION ============ -->
+  <section class="block" id="rotation">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx">01</span>
+        <div>
+          <h2>Narrative sector rotation</h2>
+          <p class="sec-sub" id="rot-sub">—</p>
+        </div>
+        <span class="spacer"></span>
+        <div class="seg" role="group" aria-label="Rotation window" id="rot-seg">
+          <button type="button" data-w="24h" aria-pressed="false">24h</button>
+          <button type="button" data-w="7d" aria-pressed="false">7d</button>
+          <button type="button" data-w="30d" aria-pressed="false">30d</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Share change vs prior period <span class="dim" id="rot-period">—</span></span>
+          <span class="spacer"></span>
+          <span class="eyebrow" id="rot-summary">—</span>
+        </div>
+        <div class="empty" id="rot-empty" hidden></div>
+        <div class="chart" id="rot-chart">
+          <svg id="rot-svg" role="img" aria-labelledby="rot-title rot-desc"></svg>
+          <div class="tip" id="rot-tip" role="status" aria-live="polite"></div>
+        </div>
+        <div class="callout" id="rot-anomaly" hidden></div>
+        <p class="basis" id="rot-basis">—</p>
+        <div class="readnote">
+          <span class="k">How to read</span>
+          <b>Bar length</b> is the change in share, in percentage points (pp) — not percent growth. A category can post rising prices and still lose share here if the rest of the basket grew faster. <b>Right column</b> shows today's share level so a small mover in a large category is not mistaken for a small category.
+        </div>
+        <div class="tablewrap">
+          <table class="data" id="rot-table" aria-label="Sector rotation table"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 SURVIVAL ============ -->
+  <section class="block" id="survival">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx">02</span>
+        <div>
+          <h2>New-pool survival</h2>
+          <p class="sec-sub" id="surv-sub">—</p>
+        </div>
+        <span class="spacer"></span>
+        <span class="badge" id="surv-cohort">—</span>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Survival by launchpad <span class="dim" id="surv-horizon">· day 0 → day 30</span></span>
+          <span class="spacer"></span>
+          <span class="eyebrow" id="surv-hint">—</span>
+        </div>
+        <div class="empty" id="surv-empty" hidden></div>
+        <div class="legend" id="surv-legend" role="group" aria-label="Launchpad filter"></div>
+        <div class="chart" id="surv-chart">
+          <svg id="surv-svg" role="img" aria-labelledby="surv-title surv-desc"></svg>
+          <div class="tip" id="surv-tip" role="status" aria-live="polite"></div>
+        </div>
+        <div class="readnote">
+          <span class="k">How to read</span>
+          A survival curve needs a cohort observed again on a later day. <b>Archive accumulation started 2026-12-08</b>, so no cohort has a day-7 observation yet — this panel stays empty on purpose instead of drawing a modelled curve. The distribution below is a <b>same-day snapshot</b> of the pools just created, which is not a survival rate.
+        </div>
+        <div id="surv-snapshot"></div>
+        <div class="tablewrap">
+          <table class="data" id="surv-table" aria-label="Observed new pools by launchpad"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 POSTER ============ -->
+  <section class="block" id="poster">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx">03</span>
+        <div>
+          <h2>Shareable poster</h2>
+          <p class="sec-sub">The whole brief condensed to one 1080×1350 card, rendered locally on a canvas from the same data object the dashboard uses. Nothing is uploaded.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="poster-grid">
+          <div>
+            <div class="poster-frame">
+              <canvas id="poster-canvas" width="1080" height="1350" aria-label="Poster preview, 1080 by 1350 pixels"></canvas>
+            </div>
+            <div class="poster-meta">
+              <span class="badge">1080 × 1350 px</span>
+              <span class="badge">4:5</span>
+              <span class="badge">PNG</span>
+            </div>
+          </div>
+          <div class="poster-side">
+            <h3>One click, ready to post</h3>
+            <p>Export writes a PNG at exactly 1080×1350 — the 4:5 portrait slot used by X, Instagram and Telegram. The poster always reflects the window selected in section 01, and carries the snapshot date, the share denominator and the source endpoints.</p>
+            <ul class="spec" id="poster-spec"></ul>
+            <div class="btn-row">
+              <button class="btn" id="btn-export" type="button">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 2v8m0 0L5 7m3 3l3-3M2.5 12.5h11" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Export 1080×1350 poster
+              </button>
+              <button class="btn ghost" id="btn-open" type="button">Open full size</button>
+              <span class="toast" id="toast" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 ARCHIVE ============ -->
+  <section class="block" id="archive">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-idx">04</span>
+        <div>
+          <h2>History archive</h2>
+          <p class="sec-sub">Each daily build freezes one edition into <code>data/archive/YYYY-MM-DD.json</code>. Archiving started with this edition, so there is no backfill to show yet — and no placeholder editions are drawn.</p>
+        </div>
+        <span class="spacer"></span>
+        <span class="badge" id="archive-badge">—</span>
+      </div>
+      <div class="archive" id="archive-list" aria-label="Edition archive"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="method">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Definitions</h4>
+        <ul>
+          <li id="def-share"><b>Narrative share</b> — a category's slice of the tracked basket's market cap in the window.</li>
+          <li id="def-denom"><b>Share denominator</b> — sum of market cap over the tracked categories.</li>
+          <li id="def-alive"><b>Pool alive</b> — —</li>
+          <li><b>Survival</b> — share of a cohort's pools still alive on day N after creation; needs archived observations.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Source endpoints</h4>
+        <ul id="src-list">
+          <li><code>/coins/categories</code> — narrative category market cap</li>
+          <li><code>/global</code> — whole-market context</li>
+          <li><code>/networks/solana/new_pools</code> — newly created pools</li>
+          <li><code>/networks/solana/pools/{address}</code> — single-pool recheck</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Data contract</h4>
+        <ul>
+          <li>This page renders one embedded snapshot: <code>window.LTD_DATA</code> = <code>brief.live.json → ui</code>.</li>
+          <li>Auxiliary fields (availability, snapshot pools, category detail) come from the same file as <code>window.LTD_LIVE</code>.</li>
+          <li>Windows and metrics marked <code>available:false</code> render as "sample accumulating", never as zero or a modelled curve.</li>
+          <li>API keys never reach the browser; the static build reads the cached snapshot.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <span class="disclaimer" id="fine-print">—</span>
+      <span>Not investment advice. Built for the CoinGecko Long Tail hackathon, Analytics · Data · Media track.</span>
+    </div>
+  </div>
+</footer>
+
+<script>window.__ltdErrors=[];window.addEventListener("error",function(e){window.__ltdErrors.push(String(e.message||e.error||"error"));});</script>
+
+<script>
+/* =====================================================================
+   DATA BLOCK — embedded snapshot of data/fixtures/brief.live.json
+   (generated 2026-12-08T06:28:29.108Z, meta.sample = false).
+
+   window.LTD_DATA = brief.live.json -> ui      (page contract)
+   window.LTD_LIVE = same file, auxiliary blocks (availability, snapshot,
+                      category detail, global) used for footnotes, the
+                      anomaly warning and the observed-pool panel.
+
+   Nothing below hard-codes a number: headline figures, the auto takeaway,
+   the charts, the tables and the poster are all derived from these fields.
+   Windows / metrics flagged available:false are rendered as an honest
+   "sample accumulating" state — never as 0% and never as a modelled curve.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var SNAPSHOT = {
+    ui: {
+      meta: {
+        edition: "001",
+        date: "2026-12-08",
+        generatedAt: "2026-12-08T06:28:29.108Z",
+        sample: false,
+        chain: "Solana",
+        windowDefault: "24h",
+        shareBasis: "market cap",
+        shareBasisDetail: "share = category market_cap / sum of market_cap over the listed categories; a coin can sit in several categories, so this is not a share of total market cap",
+        shareBasisDenominator: "sum of market_cap over the listed categories",
+        complete: true
+      },
+      headline: {
+        longTailMcapUsd: null,
+        longTailMcapAvailable: false,
+        trackedNarrativeMcapUsd: 161115421322.83676,
+        mcapChange7dPct: null,
+        volume24hUsd: null,
+        volumeChange7dPct: null,
+        newPools7d: null,
+        newPoolsChange7dPct: null,
+        newPoolsObserved: 354
+      },
+      rotation: {
+        "24h": [
+          { id: "real-world-assets-rwa", name: "RWA", share: 42.26, prev: 29.59 },
+          { id: "socialfi", name: "Social", share: 0.69, prev: 0.84 },
+          { id: "payment-solutions", name: "Payments", share: 0.86, prev: 1.04 },
+          { id: "gaming", name: "Gaming", share: 1.52, prev: 1.81 },
+          { id: "depin", name: "DePIN", share: 3.98, prev: 4.8 },
+          { id: "artificial-intelligence", name: "AI", share: 9.72, prev: 11.33 },
+          { id: "meme-token", name: "Meme", share: 10.98, prev: 13.09 },
+          { id: "decentralized-finance-defi", name: "DeFi", share: 29.99, prev: 37.5 }
+        ],
+        "7d": [],
+        "30d": []
+      },
+      rotationWindows: {
+        "24h": {
+          available: true,
+          windowDays: 1,
+          denominatorUsd: 161115421322.83676,
+          denominatorLabel: "market_cap share within the 8 narrative categories"
+        },
+        "7d": {
+          available: false,
+          windowDays: 7,
+          denominatorUsd: null,
+          denominatorLabel: null,
+          reason: "archive-accumulating",
+          earliestAvailableDate: "2026-12-15"
+        },
+        "30d": {
+          available: false,
+          windowDays: 30,
+          denominatorUsd: null,
+          denominatorLabel: null,
+          reason: "archive-accumulating",
+          earliestAvailableDate: "2027-01-07"
+        }
+      },
+      survival: {
+        horizonDays: 7,
+        aliveRule: "reserve >= $1,000 and (24h volume >= $100 or >= 1 txns)",
+        available: false,
+        reason: "empty-bucket",
+        earliestAvailableDate: "2026-12-15",
+        groups: [
+          { id: "pump.fun", name: "pump.fun", n: 279, lambda: null, k: null, available: false },
+          { id: "Meteora DAMM v2", name: "Meteora DAMM v2", n: 26, lambda: null, k: null, available: false },
+          { id: "Meteora DBC", name: "Meteora DBC", n: 22, lambda: null, k: null, available: false },
+          { id: "PumpSwap", name: "PumpSwap", n: 22, lambda: null, k: null, available: false },
+          { id: "Bags", name: "Bags", n: 2, lambda: null, k: null, available: false },
+          { id: "Raydium", name: "Raydium", n: 2, lambda: null, k: null, available: false },
+          { id: "Raydium LaunchLab", name: "Raydium LaunchLab", n: 1, lambda: null, k: null, available: false }
+        ]
+      }
+    },
+    live: {
+      meta: {
+        keyed: true,
+        tier: "pro",
+        windowDays: 1,
+        prevTakenAt: "2026-12-07T06:28:29.945Z",
+        currTakenAt: "2026-12-08T06:28:29.945Z",
+        poolsThrough: "2026-12-08",
+        dataThrough: "2026-12-08",
+        thresholds: { minReserveUsd: 1000, minVolume24hUsd: 100, minTxns24h: 1 },
+        sources: {
+          coingecko: ["/coins/categories", "/global"],
+          geckoterminal: ["/networks/solana/new_pools", "/networks/solana/pools/{address}"]
+        },
+        headlineText: "口径变动警示：RWA 24h 市值 +71.7395709854018%（+12.67pp），绝对值已超过 20%。24h 份额由 market_cap_change_24h 反推，变化可能来自分类重划或新纳入币，不能据此判定为轮动领先；Solana 新池 7 日存活率数据不足。",
+        anomaly: {
+          flagged: true,
+          thresholdPct: 20,
+          window: "24h",
+          categories: [
+            { id: "real-world-assets-rwa", name: "RWA", mcapChange24hPct: 71.7395709854018, deltaPp: 12.67 }
+          ],
+          note: "24h prior share is derived as market_cap / (1 + market_cap_change_24h/100); a category moving 20%+ in 24h can produce share movement from reclassification or newly listed coins, not from rotation. Not a rotation-leadership signal."
+        }
+      },
+      rotation: {
+        basis: "market cap",
+        denominatorUsd: 161115421322.83676,
+        prevDenominatorUsd: 133983305523.8723,
+        denominatorLabel: "sum of market_cap of the 8 tracked narrative categories",
+        tracked: 8,
+        method: "derived-from-market_cap_change_24h",
+        methodNote: "prev = market_cap / (1 + market_cap_change_24h/100)"
+      },
+      rotationRows: [
+        { id: "real-world-assets-rwa", name: "RWA", shareCurrPct: 42.26, sharePrevPct: 29.59, deltaPp: 12.67, mcapChangePct: 71.74, rankPrev: 2, rankCurr: 1 },
+        { id: "socialfi", name: "Social", shareCurrPct: 0.69, sharePrevPct: 0.84, deltaPp: -0.15, mcapChangePct: -1.14, rankPrev: 8, rankCurr: 8 },
+        { id: "payment-solutions", name: "Payments", shareCurrPct: 0.86, sharePrevPct: 1.04, deltaPp: -0.18, mcapChangePct: -0.92, rankPrev: 7, rankCurr: 7 },
+        { id: "gaming", name: "Gaming", shareCurrPct: 1.52, sharePrevPct: 1.81, deltaPp: -0.29, mcapChangePct: 1.01, rankPrev: 6, rankCurr: 6 },
+        { id: "depin", name: "DePIN", shareCurrPct: 3.98, sharePrevPct: 4.8, deltaPp: -0.81, mcapChangePct: -0.09, rankPrev: 5, rankCurr: 5 },
+        { id: "artificial-intelligence", name: "AI", shareCurrPct: 9.72, sharePrevPct: 11.33, deltaPp: -1.61, mcapChangePct: 3.12, rankPrev: 4, rankCurr: 4 },
+        { id: "meme-token", name: "Meme", shareCurrPct: 10.98, sharePrevPct: 13.09, deltaPp: -2.11, mcapChangePct: 0.85, rankPrev: 3, rankCurr: 3 },
+        { id: "decentralized-finance-defi", name: "DeFi", shareCurrPct: 29.99, sharePrevPct: 37.5, deltaPp: -7.51, mcapChangePct: -3.83, rankPrev: 1, rankCurr: 2 }
+      ],
+      global: {
+        totalMarketCapUsd: 1757744492420.5364,
+        volume24hUsd: 94801585882.72957,
+        marketCapChange24hPct: -2.003782706791472,
+        btcDominancePct: 54.32766271218637,
+        source: "/global"
+      },
+      snapshot: {
+        date: "2026-12-08",
+        checkedAt: "2026-12-08T06:28:29.108Z",
+        pools: {
+          total: 354,
+          alive: 228,
+          dormant: 126,
+          aliveRatePct: 64.41,
+          launchpads: [
+            { id: "pump.fun", name: "pump.fun", n: 279, reserveUsd: 436752.42, volume24hUsd: 409004.89, sharePct: 78.81 },
+            { id: "Meteora DAMM v2", name: "Meteora DAMM v2", n: 26, reserveUsd: 28613.28, volume24hUsd: 23773.94, sharePct: 7.34 },
+            { id: "Meteora DBC", name: "Meteora DBC", n: 22, reserveUsd: 58503.97, volume24hUsd: 11545.03, sharePct: 6.21 },
+            { id: "PumpSwap", name: "PumpSwap", n: 22, reserveUsd: 316007.29, volume24hUsd: 658127.6, sharePct: 6.21 },
+            { id: "Bags", name: "Bags", n: 2, reserveUsd: 303480.38, volume24hUsd: 715.98, sharePct: 0.56 },
+            { id: "Raydium", name: "Raydium", n: 2, reserveUsd: 28.88, volume24hUsd: 0.67, sharePct: 0.56 },
+            { id: "Raydium LaunchLab", name: "Raydium LaunchLab", n: 1, reserveUsd: 3701.36, volume24hUsd: 624.21, sharePct: 0.28 }
+          ],
+          liquidityBuckets: [
+            { id: "zero", label: "$0", n: 39, sharePct: 11.02 },
+            { id: "lt1k", label: "< $1k", n: 87, sharePct: 24.58 },
+            { id: "1k-10k", label: "$1k–10k", n: 208, sharePct: 58.76 },
+            { id: "10k-100k", label: "$10k–100k", n: 19, sharePct: 5.37 },
+            { id: "gte100k", label: "≥ $100k", n: 1, sharePct: 0.28 }
+          ],
+          thresholds: { minReserveUsd: 1000, minVolume24hUsd: 100, minTxns24h: 1 }
+        },
+        coverage: {
+          pagesRequested: 5,
+          pagesFetched: 5,
+          pageErrors: [],
+          pools: 354,
+          observedPools: 354,
+          oldestCreatedAt: "2026-12-08T05:27:30.000Z",
+          newestCreatedAt: "2026-12-08T06:27:14.000Z",
+          spanMinutes: 60,
+          perHourEstimate: 354,
+          note: "Same-day runs are unioned by pool address; coverage is recomputed over the union."
+        }
+      },
+      availability: {
+        "rotation.24h": { available: true, source: "/coins/categories", method: "derived-from-market_cap_change_24h", note: "prev = market_cap / (1 + market_cap_change_24h/100)" },
+        "rotation.7d": { available: false, reason: "archive-accumulating", earliestAvailableDate: "2026-12-15" },
+        "rotation.30d": { available: false, reason: "archive-accumulating", earliestAvailableDate: "2027-01-07" },
+        "survival.7d": { available: false, reason: "archive-accumulating", engineReason: "empty-bucket", earliestAvailableDate: "2026-12-15", method: "bucket cohort: pools created in the 7 days ending 7 days ago, observed on their day-7" },
+        "survival.30d": { available: false, earliestAvailableDate: "2027-01-07", method: "same bucket method with a 30-day horizon" },
+        newPools7d: { available: false, reason: "archive-accumulating", earliestAvailableDate: "2026-12-15", note: "new_pools only exposes the latest creations; a true 7-day total needs daily archives" },
+        longTailMcap: { available: false, reason: "definition-pending", note: "The public /global total_market_cap is not comparable with the sum of the top 500 coins (it is lower), so a naive subtraction gives 0. A dedicated long-tail universe definition is needed before publishing this KPI." },
+        mcapChange7dPct: { available: false, reason: "archive-accumulating", earliestAvailableDate: "2026-12-15" },
+        volumeChange7dPct: { available: false, reason: "archive-accumulating", earliestAvailableDate: "2026-12-15" }
+      }
+    }
+  };
+
+  window.LTD_DATA = window.LTD_DATA || SNAPSHOT.ui;
+  window.LTD_LIVE = window.LTD_LIVE || SNAPSHOT.live;
+  var D = window.LTD_DATA;
+  var LIVE = window.LTD_LIVE;
+
+  /* ------------------------------ theme (canvas + svg) ------------------------------
+     Mirrors the CSS tokens in DESIGN.md so the poster and the inline SVG charts
+     stay on the same near-black + lavender system. */
+  var THEME = {
+    bg: "#010102",
+    surface1: "#0f1011",
+    surface2: "#141516",
+    hairline: "#23252a",
+    hairlineStrong: "#34343a",
+    grid: "rgba(255,255,255,0.06)",
+    axis: "rgba(255,255,255,0.22)",
+    ink: "#f7f8f8",
+    inkMuted: "#d0d6e0",
+    inkSubtle: "#8a8f98",
+    inkTertiary: "#62666d",
+    accent: "#5e6ad2",
+    accentHover: "#828fff",
+    gain: "#828fff",
+    gainSoft: "rgba(130,143,255,0.30)",
+    loss: "#8a8f98",
+    lossSoft: "rgba(138,143,152,0.30)",
+    warn: "#d0d6e0",
+    cat: ["#828fff", "#5e6ad2", "#7a7fad", "#8a8f98", "#62666d"]
+  };
+
+  /* ------------------------------ helpers ------------------------------ */
+  var MINUS = "\u2212";
+  var DASH = "\u2014";
+  var ACCUM = "样本积累中 · sample accumulating";
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(SVGNS, tag);
+    if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function h(tag, cls, html, parent) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function fmtUsd(v) {
+    if (!isNum(v)) return DASH;
+    var a = Math.abs(v);
+    if (a >= 1e9) return "$" + (v / 1e9).toFixed(2) + "B";
+    if (a >= 1e6) return "$" + (v / 1e6).toFixed(0) + "M";
+    if (a >= 1e3) return "$" + (v / 1e3).toFixed(1) + "K";
+    return "$" + v.toFixed(0);
+  }
+  function fmtInt(v) { return isNum(v) ? Math.round(v).toLocaleString("en-US") : DASH; }
+  function fmtPct(v, d) { return isNum(v) ? v.toFixed(d == null ? 2 : d) + "%" : DASH; }
+  function sign(v) { return v > 0 ? "+" : v < 0 ? MINUS : ""; }
+  function fmtPP(v, d) { return isNum(v) ? sign(v) + Math.abs(v).toFixed(d == null ? 2 : d) + "pp" : DASH; }
+  function fmtSignedPct(v, d) { return isNum(v) ? sign(v) + Math.abs(v).toFixed(d == null ? 2 : d) + "%" : DASH; }
+  function cls(v) { return !isNum(v) || v === 0 ? "flat" : v > 0 ? "pos" : "neg"; }
+  function niceCeil(v) {
+    if (!isNum(v) || v <= 0) return 1;
+    var steps = [1, 2, 2.5, 5, 8, 10, 15, 20, 30, 50];
+    for (var i = 0; i < steps.length; i++) if (v <= steps[i]) return steps[i];
+    return Math.ceil(v / 10) * 10;
+  }
+  function longDate(iso) {
+    var p = iso.split("-");
+    var dt = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    return dt.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", year: "numeric" });
+  }
+  function stamp(iso) { return String(iso).replace("T", " ").replace(/\.\d+Z$/, " UTC").replace(/Z$/, " UTC"); }
+
+  /* ------------------------------ derived state ------------------------------ */
+  var WINDOWS = {
+    "24h": { label: "24-hour", span: "24 hours", prior: "prior 24h", days: 1 },
+    "7d":  { label: "7-day",   span: "7 days",   prior: "prior 7d",  days: 7 },
+    "30d": { label: "30-day",  span: "30 days",  prior: "prior 30d", days: 30 }
+  };
+  var state = { window: D.meta.windowDefault || "24h", hidden: {} };
+
+  // "volume" or "market cap" — the data layer decides; every share wording follows it
+  var BASIS = D.meta.shareBasis === "market cap" ? "market cap" : "volume";
+  var BASIS_PHRASE = BASIS === "market cap" ? "market-cap share" : "volume share";
+  var BASKET = BASIS === "market cap" ? "tracked narrative basket" : "tracked basket";
+
+  var LIVE_ROT = LIVE.rotation || {};
+  // LIVE.rotation describes the window the data layer headlined (meta.windowDefault);
+  // its denominator must never be reused for another window.
+  var LIVE_WINDOW = D.meta.windowDefault || "24h";
+
+  // denominator is per-window: rotationWindows[w].denominatorUsd first, the 24h block only for its own window
+  function denomFor(w) {
+    var meta = (D.rotationWindows && D.rotationWindows[w]) || {};
+    if (isNum(meta.denominatorUsd)) return meta.denominatorUsd;
+    if (w === LIVE_WINDOW && isNum(LIVE_ROT.denominatorUsd)) return LIVE_ROT.denominatorUsd;
+    return null;
+  }
+  function denomLabelFor(w) {
+    var meta = (D.rotationWindows && D.rotationWindows[w]) || {};
+    return meta.denominatorLabel || D.meta.shareBasisDenominator || LIVE_ROT.denominatorLabel ||
+      "sum over the listed categories";
+  }
+  var DENOM_LABEL = denomLabelFor(LIVE_WINDOW);
+  var BASIS_DETAIL = D.meta.shareBasisDetail || "";
+  var TRACKED = isNum(LIVE_ROT.tracked) ? LIVE_ROT.tracked : null;
+
+  var liveRowById = {};
+  (LIVE.rotationRows || []).forEach(function (r) { liveRowById[r.id] = r; });
+
+  // caliber anomalies: prefer the data layer's machine-readable flag (meta.anomaly), fall back to
+  // a local threshold over the 24h rows. Anomalies only apply to the window they were measured on.
+  var LIVE_ANOMALY = (LIVE.meta && LIVE.meta.anomaly) || null;
+  var ANOMALY_WINDOW = (LIVE_ANOMALY && LIVE_ANOMALY.window) || LIVE_WINDOW;
+  var ANOMALY_PP = isNum(LIVE_ANOMALY && LIVE_ANOMALY.thresholdPct) ? LIVE_ANOMALY.thresholdPct : 20;
+  var ANOMALIES = LIVE_ANOMALY && Array.isArray(LIVE_ANOMALY.categories)
+    ? LIVE_ANOMALY.categories.map(function (a) {
+        return { id: a.id, name: a.name, mcapChangePct: a.mcapChange24hPct, deltaPp: a.deltaPp };
+      })
+    : (LIVE.rotationRows || []).filter(function (r) {
+        return isNum(r.mcapChangePct) && Math.abs(r.mcapChangePct) >= ANOMALY_PP;
+      });
+  function anomaliesFor(w) {
+    return w === ANOMALY_WINDOW ? ANOMALIES : [];
+  }
+
+  var POOLS = (LIVE.snapshot && LIVE.snapshot.pools) || null;
+  var COVERAGE = (LIVE.snapshot && LIVE.snapshot.coverage) || {};
+  var AVAIL = LIVE.availability || {};
+
+  function winInfo(w) {
+    var meta = (D.rotationWindows && D.rotationWindows[w]) || {};
+    var rows = (D.rotation && D.rotation[w]) || [];
+    var available = meta.available !== false && rows.length > 0;
+    return {
+      w: w,
+      available: available,
+      rows: rows,
+      meta: meta,
+      days: isNum(meta.windowDays) ? meta.windowDays : (WINDOWS[w] ? WINDOWS[w].days : null),
+      earliest: meta.earliestAvailableDate || null,
+      reason: meta.reason || null
+    };
+  }
+
+  function rotationRows(w) {
+    var info = winInfo(w);
+    if (!info.available) return [];
+    return info.rows.map(function (r) {
+      // liveRowById holds 24h-only fields (mcapChangePct); never attach them to another window
+      var lr = w === LIVE_WINDOW ? (liveRowById[r.id] || {}) : {};
+      return {
+        id: r.id, name: r.name, share: r.share, prev: r.prev,
+        delta: +(r.share - r.prev).toFixed(2),
+        mcapChangePct: isNum(lr.mcapChangePct) ? lr.mcapChangePct : null
+      };
+    }).sort(function (a, b) { return b.delta - a.delta; });
+  }
+
+  /* ---- survival: only draw curves when the data layer says the history exists ---- */
+  function survivalCurve(g, horizon) {
+    var out = [];
+    for (var t = 0; t <= horizon; t++) {
+      out.push(t === 0 ? 1 : Math.exp(-Math.pow(t / g.lambda, g.k)));
+    }
+    return out;
+  }
+  function medianSurvival(curve) {
+    for (var t = 1; t < curve.length; t++) {
+      if (curve[t] <= 0.5) {
+        var a = curve[t - 1], b = curve[t];
+        return (t - 1) + (a - 0.5) / (a - b || 1);
+      }
+    }
+    return curve.length - 1;
+  }
+  var SURV = (function () {
+    var s = D.survival || {};
+    var groups = s.groups || [];
+    var horizon = isNum(s.horizonDays) ? s.horizonDays : 30;
+    var available = s.available === true && groups.length > 0 && groups.every(function (g) {
+      return isNum(g.lambda) && isNum(g.k) && g.lambda > 0 && g.k > 0;
+    });
+    if (!available) {
+      return {
+        available: false, horizon: horizon, groups: [], nTotal: 0, blended: [], d7: null, d30: null,
+        earliest: s.earliestAvailableDate || null, reason: s.reason || null, aliveRule: s.aliveRule || ""
+      };
+    }
+    var built = groups.map(function (g, i) {
+      var curve = survivalCurve(g, horizon);
+      return {
+        id: g.id, name: g.name, n: g.n, curve: curve,
+        hex: THEME.cat[i % THEME.cat.length],
+        d7: curve[Math.min(7, horizon)], d30: curve[horizon], median: medianSurvival(curve)
+      };
+    });
+    var nTotal = built.reduce(function (acc, g) { return acc + g.n; }, 0);
+    var blended = [];
+    for (var t = 0; t <= horizon; t++) {
+      var acc2 = 0;
+      built.forEach(function (g) { acc2 += g.n * g.curve[t]; });
+      blended.push(nTotal ? acc2 / nTotal : 0);
+    }
+    return {
+      available: true, horizon: horizon, groups: built, nTotal: nTotal, blended: blended,
+      d7: blended[Math.min(7, horizon)], d30: blended[horizon],
+      earliest: s.earliestAvailableDate || null, reason: null, aliveRule: s.aliveRule || ""
+    };
+  })();
+
+  function accumText(earliest, what) {
+    return (what || "This metric") + " needs archived observations. Daily archives started " +
+      (D.meta.date || "today") + (earliest ? ", so the earliest available date is " + earliest : "") + ".";
+  }
+
+  /* ------------------------------ masthead + hero ------------------------------ */
+  function sourceLine() {
+    var src = (LIVE.meta && LIVE.meta.sources) || {};
+    var cg = (src.coingecko || []).length, gt = (src.geckoterminal || []).length;
+    return "CoinGecko (" + cg + " endpoints) + GeckoTerminal (" + gt + " endpoints)";
+  }
+
+  function renderChrome() {
+    var m = D.meta;
+    $("b-edition").textContent = "No. " + m.edition;
+    $("b-date").textContent = longDate(m.date);
+    $("b-source").textContent = sourceLine();
+    // sample badge exists only if the injected snapshot says so — none for live data
+    var box = $("badges");
+    if (m.sample) h("span", "badge sample", "Sample data", box);
+    else h("span", "badge live", "Live snapshot" + (LIVE.meta && LIVE.meta.tier ? " · " + LIVE.meta.tier : ""), box);
+
+    var tier = LIVE.meta && LIVE.meta.tier ? " · CoinGecko " + LIVE.meta.tier + " tier" : "";
+    $("fine-print").textContent = "Snapshot " + stamp(m.generatedAt) + " · " + m.chain + " · edition " + m.edition + tier +
+      " · archives from " + m.date + ".";
+
+    $("def-share").innerHTML = "<b>Narrative share</b> — a category's " + BASIS_PHRASE +
+      " within the " + BASKET + " in the window.";
+    var defDenom = denomFor(state.window);
+    $("def-denom").innerHTML = "<b>Share denominator</b> — " + esc(denomLabelFor(state.window)) +
+      (isNum(defDenom) ? " (" + fmtUsd(defDenom) + ", " + WINDOWS[state.window].label + " window)"
+        : " (" + WINDOWS[state.window].label + " window not available yet)") + ".";
+    $("def-alive").innerHTML = "<b>Pool alive</b> — " + esc(SURV.aliveRule || DASH) + ".";
+    $("archive-badge").textContent = "Archive starts " + m.date;
+  }
+
+  // anomaly sentence shared by the hero, the KPI tile and the poster — never claims leadership
+  function anomalySentence(list) {
+    return list.map(function (a) {
+      return a.name + " is reported at " + fmtSignedPct(a.mcapChangePct) +
+        " category market cap in 24h, so its " + fmtPP(a.deltaPp) +
+        " share move may come from reclassification or newly listed coins, not from rotation";
+    }).join("; ");
+  }
+
+  function takeawayText(w) {
+    var info = winInfo(w);
+    if (!info.available) {
+      return "The " + WINDOWS[w].label + " window is still accumulating — daily archives started " +
+        D.meta.date + (info.earliest ? ", so the earliest " + WINDOWS[w].label + " rotation is " + info.earliest : "") + ".";
+    }
+    var anom = anomaliesFor(w);
+    var rows = rotationRows(w);
+    var up = rows[0], down = rows[rows.length - 1];
+    var s;
+    if (anom.length) {
+      // caliber change, not rotation: the top mover is not presented as a leader
+      s = "Caliber change, not rotation: " + anomalySentence(anom) +
+        ". No rotation leader is claimed for the " + WINDOWS[w].label + " window";
+    } else {
+      s = "Over the last " + WINDOWS[w].span + ", " + up.name + " took " + fmtPP(up.delta) +
+        " of " + BASKET + " " + BASIS_PHRASE + " to " + fmtPct(up.share);
+      if (down.delta < 0) s += ", while " + down.name + " gave up " + Math.abs(down.delta).toFixed(2) + "pp to " + fmtPct(down.share);
+    }
+    s += SURV.available
+      ? "; the day-7 survival figure is a Weibull fit, not an observed cohort."
+      : "; day-7 pool survival is not computable yet" + (SURV.earliest ? " (earliest " + SURV.earliest + ")." : ".");
+    return s;
+  }
+
+  function renderHero() {
+    var w = state.window, info = winInfo(w), rows = rotationRows(w);
+    $("hero-window").textContent = WINDOWS[w].label + " window";
+    $("takeaway").textContent = takeawayText(w);
+
+    var lede = "Rotation is measured on <b>" + BASIS_PHRASE + " within the " + BASKET + "</b>" +
+      (TRACKED ? " (" + TRACKED + " categories" + (isNum(denomFor(w)) ? ", " + fmtUsd(denomFor(w)) + " combined" : "") + ")" : "") +
+      ". A coin can sit in several categories, so this is not a share of total market cap. ";
+    if (POOLS) {
+      lede += "Supply side: <b>" + fmtInt(POOLS.total) + " new pools observed</b> in a " +
+        (isNum(COVERAGE.spanMinutes) ? COVERAGE.spanMinutes + "-minute" : "short") + " window today — a snapshot, not a survival rate. ";
+    }
+    lede += SURV.available
+      ? "Day-7 survival is a Weibull fit to the archived cohorts, not an observed cohort rate."
+      : "Day-7 survival unlocks " + (SURV.earliest || "once a week of archives exists") + ".";
+    $("lede").innerHTML = lede;
+
+    // first-screen caliber warning — must be visible here, not only in section 01
+    var anom = anomaliesFor(w);
+    var heroAnomaly = $("hero-anomaly");
+    if (heroAnomaly) {
+      if (anom.length && info.available) {
+        heroAnomaly.hidden = false;
+        heroAnomaly.innerHTML = '<span class="k">Caliber warning · not rotation</span>' +
+          anom.map(function (a) {
+            return "<b>" + esc(a.name) + "</b> is reported at " + fmtSignedPct(a.mcapChangePct) +
+              " category market cap in 24h, which alone drives its " + fmtPP(a.deltaPp) + " share move.";
+          }).join(" ") +
+          " The 24h prior share is back-derived from <code>market_cap_change_24h</code>, so a CoinGecko reclassification or newly listed coins inside the category show up here as share movement. No rotation leader is claimed for this window.";
+      } else {
+        heroAnomaly.hidden = true;
+        heroAnomaly.innerHTML = "";
+      }
+    }
+
+    var hl = D.headline || {};
+    var up = rows.length ? rows[0] : null, down = rows.length ? rows[rows.length - 1] : null;
+    var basketUsd = isNum(denomFor(w)) ? denomFor(w)
+      : (w === LIVE_WINDOW && isNum(hl.trackedNarrativeMcapUsd) ? hl.trackedNarrativeMcapUsd : null);
+    var rotationCard = anom.length
+      ? { label: "Caliber warning (" + w + ")",
+        value: anom.length === 1 ? anom[0].name : anom.length + " categories", small: anom.length > 1,
+        foot: '<span class="k-note">' + esc(anom.map(function (a) { return a.name + " " + fmtSignedPct(a.mcapChangePct); }).join(", ")) +
+          " mcap 24h · not a rotation lead</span>" }
+      : { label: "Top rotation (" + w + ")",
+        value: up ? up.name : ACCUM, small: !up,
+        foot: up ? '<span class="' + cls(up.delta) + '">' + fmtPP(up.delta) + '</span><span class="k-note">from ' + esc(down.name) + " " + fmtPP(down.delta) + "</span>"
+          : '<span class="k-note">' + (info.earliest ? "earliest " + esc(info.earliest) : "awaiting archive") + "</span>" };
+    var cards = [
+      { label: "Tracked basket mcap", value: isNum(basketUsd) ? fmtUsd(basketUsd) : ACCUM, small: !isNum(basketUsd),
+        foot: '<span class="k-note">' + (TRACKED ? TRACKED + " categories · " : "") + esc(BASIS) + " sum · " + WINDOWS[w].label + "</span>" },
+      rotationCard,
+      { label: "New pools observed", value: POOLS ? fmtInt(POOLS.total) : DASH,
+        foot: '<span class="k-note">' + (isNum(COVERAGE.spanMinutes) ? COVERAGE.spanMinutes + "-min window" : "same-day union") +
+          (isNum(COVERAGE.perHourEstimate) ? " · ~" + fmtInt(COVERAGE.perHourEstimate) + "/h est." : "") + "</span>" },
+      { label: "Alive at snapshot", value: POOLS ? fmtPct(POOLS.aliveRatePct) : DASH,
+        foot: '<span class="k-note">' + (POOLS ? fmtInt(POOLS.alive) + " / " + fmtInt(POOLS.total) + " · not survival" : "") + "</span>" },
+      { label: "Day-7 survival", value: SURV.available ? fmtPct(SURV.d7 * 100) : ACCUM, small: !SURV.available,
+        foot: '<span class="k-note">' + (SURV.available ? "Weibull fit · day " + SURV.horizon + ": " + fmtPct(SURV.d30 * 100) : "earliest " + esc(SURV.earliest || DASH)) + "</span>" }
+    ];
+    var box = $("kpis");
+    box.innerHTML = "";
+    cards.forEach(function (c) {
+      var n = h("div", "kpi", null, box);
+      h("span", "k-label", esc(c.label), n);
+      h("span", "k-value num" + (c.small ? " sm" : ""), esc(c.value), n);
+      h("span", "k-foot", c.foot, n);
+    });
+  }
+
+  /* ------------------------------ 01 rotation ------------------------------ */
+  function renderEmpty(node, o) {
+    if (!node) return;
+    node.hidden = false;
+    node.innerHTML = '<span class="e-k">' + esc(o.kicker) + "</span>" +
+      '<p class="e-title">' + esc(o.title) + "</p>" +
+      '<p class="e-body">' + esc(o.body) + "</p>" +
+      (o.meta ? '<p class="e-meta">' + esc(o.meta) + "</p>" : "");
+  }
+
+  function renderRotation() {
+    var w = state.window, info = winInfo(w), rows = rotationRows(w);
+    var svg = $("rot-svg"), empty = $("rot-empty"), chart = $("rot-chart"), table = $("rot-table");
+    var anomaly = $("rot-anomaly");
+
+    $("rot-sub").innerHTML = "Share of the " + BASKET + "'s " + BASIS + " held by each tracked category, and how that share moved against the prior period. " +
+      "Bars right of the centre line gained share; bars left lost it. Shares sum to 100% of the basket, not of the whole market.";
+    $("rot-basis").innerHTML = "<b>Denominator</b> — " + esc(DENOM_LABEL) +
+      (isNum(DENOM_USD) ? " = " + fmtUsd(DENOM_USD) : "") + ". " + esc(BASIS_DETAIL) +
+      (LIVE_ROT.methodNote ? " 24h prior share is derived: <code>" + esc(LIVE_ROT.methodNote) + "</code>." : "");
+
+    // anomaly warning (data-driven: category mcap move far outside the basket)
+    if (anomaly) {
+      if (ANOMALIES.length && info.available) {
+        anomaly.hidden = false;
+        anomaly.innerHTML = '<span class="k">Caliber warning</span>' + ANOMALIES.map(function (a) {
+          return "<b>" + esc(a.name) + "</b> is reported at " + fmtSignedPct(a.mcapChangePct) +
+            " category market cap in 24h, far outside the rest of the basket, and that alone drives its " +
+            fmtPP(a.deltaPp) + " share move.";
+        }).join(" ") +
+          " The 24h prior share is back-derived from <code>market_cap_change_24h</code>, so a CoinGecko reclassification or newly listed coins inside the category show up here as share movement. Read it as a caliber anomaly, not as price action.";
+      } else {
+        anomaly.hidden = true;
+        anomaly.innerHTML = "";
+      }
+    }
+
+    if (!info.available) {
+      svg.innerHTML = "";
+      chart.hidden = true;
+      table.innerHTML = "";
+      $("rot-period").textContent = "· " + WINDOWS[w].label + " — not available";
+      $("rot-summary").textContent = ACCUM;
+      renderEmpty(empty, {
+        kicker: ACCUM,
+        title: WINDOWS[w].label + " rotation is not computable yet",
+        body: accumText(info.earliest, "A " + WINDOWS[w].label + " rotation") +
+          " No synthetic or interpolated series is drawn in its place.",
+        meta: (info.earliest ? "earliest available: " + info.earliest : "") +
+          (info.days ? " · needs " + info.days + " archived days" : "") +
+          (info.reason ? " · reason: " + info.reason : "")
+      });
+      return;
+    }
+
+    chart.hidden = false;
+    empty.hidden = true;
+    empty.innerHTML = "";
+    svg.innerHTML = "";
+
+    var W = 960, rowH = 42, top = 44, bottom = 30;
+    var H = top + rows.length * rowH + bottom;
+    var labelX = 152, zoneL = 178, zoneR = 640, cx = (zoneL + zoneR) / 2, half = (zoneR - zoneL) / 2;
+    var shareX = 722, shareW = 172;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+
+    el("title", { id: "rot-title" }, svg).textContent = "Narrative sector rotation, " + WINDOWS[w].label + " window";
+    el("desc", { id: "rot-desc" }, svg).textContent = "Diverging bars of share change in percentage points for " +
+      rows.length + " categories, with current share levels. Largest gainer " + rows[0].name + " " + fmtPP(rows[0].delta) +
+      ", largest loser " + rows[rows.length - 1].name + " " + fmtPP(rows[rows.length - 1].delta) + ".";
+
+    var maxAbs = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.delta); }));
+    var domain = niceCeil(maxAbs);
+    var shareMax = Math.max.apply(null, rows.map(function (r) { return r.share; }));
+
+    var head = el("g", { fill: THEME.inkSubtle, "font-size": "12", "letter-spacing": ".4" }, svg);
+    el("text", { x: labelX, y: 20, "text-anchor": "end", "font-family": "var(--mono)" }, head).textContent = "CATEGORY";
+    el("text", { x: cx, y: 20, "text-anchor": "middle", "font-family": "var(--mono)" }, head).textContent = "SHARE CHANGE (pp)";
+    el("text", { x: shareX, y: 20, "font-family": "var(--mono)" }, head).textContent = "SHARE OF BASKET " + BASIS.toUpperCase();
+
+    [-1, -0.5, 0.5, 1].forEach(function (f) {
+      var x = cx + f * half;
+      el("line", { x1: x, x2: x, y1: top - 6, y2: H - bottom + 4, stroke: THEME.grid, "stroke-width": 1 }, svg);
+      var tv = domain * Math.abs(f);
+      el("text", { x: x, y: H - 10, "text-anchor": "middle", fill: THEME.inkTertiary, "font-size": "12", "font-family": "var(--mono)" }, svg)
+        .textContent = (f > 0 ? "+" : MINUS) + tv.toFixed(tv % 1 ? 1 : 0);
+    });
+    el("text", { x: cx, y: H - 10, "text-anchor": "middle", fill: THEME.inkSubtle, "font-size": "12", "font-family": "var(--mono)" }, svg).textContent = "0";
+    el("line", { x1: cx, x2: cx, y1: top - 6, y2: H - bottom + 4, stroke: THEME.axis, "stroke-width": 1 }, svg);
+
+    var defs = el("defs", null, svg);
+    var g1 = el("linearGradient", { id: "gGain", x1: "0", x2: "1", y1: "0", y2: "0" }, defs);
+    el("stop", { offset: "0", "stop-color": THEME.gain, "stop-opacity": ".35" }, g1);
+    el("stop", { offset: "1", "stop-color": THEME.gain, "stop-opacity": "1" }, g1);
+    var g2 = el("linearGradient", { id: "gLoss", x1: "1", x2: "0", y1: "0", y2: "0" }, defs);
+    el("stop", { offset: "0", "stop-color": THEME.loss, "stop-opacity": ".35" }, g2);
+    el("stop", { offset: "1", "stop-color": THEME.loss, "stop-opacity": "1" }, g2);
+
+    var tip = $("rot-tip"), wrapEl = $("rot-chart");
+
+    rows.forEach(function (r, i) {
+      var y = top + i * rowH, mid = y + rowH / 2;
+      var g = el("g", { class: "rot-row" }, svg);
+
+      var bg = el("rect", { x: 0, y: y + 2, width: W, height: rowH - 4, rx: 8, fill: "rgba(255,255,255,0)" }, g);
+      el("line", { x1: 0, x2: W, y1: y + rowH, y2: y + rowH, stroke: "rgba(255,255,255,.05)", "stroke-width": 1 }, g);
+      el("text", { x: labelX, y: mid + 4.5, "text-anchor": "end", fill: THEME.ink, "font-size": "14", "font-weight": "500" }, g).textContent = r.name;
+
+      var len = Math.abs(r.delta) / domain * half;
+      var barH = 14;
+      if (r.delta >= 0) {
+        el("rect", { x: cx, y: mid - barH / 2, width: Math.max(len, 1.5), height: barH, rx: 3, fill: "url(#gGain)" }, g);
+        el("text", { x: cx + len + 9, y: mid + 4.5, fill: THEME.gain, "font-size": "13", "font-weight": "600", class: "mono" }, g).textContent = fmtPP(r.delta);
+      } else {
+        el("rect", { x: cx - Math.max(len, 1.5), y: mid - barH / 2, width: Math.max(len, 1.5), height: barH, rx: 3, fill: "url(#gLoss)" }, g);
+        el("text", { x: cx - len - 9, y: mid + 4.5, "text-anchor": "end", fill: THEME.loss, "font-size": "13", "font-weight": "600", class: "mono" }, g).textContent = fmtPP(r.delta);
+      }
+
+      el("rect", { x: shareX, y: mid - 3, width: shareW, height: 6, rx: 3, fill: "rgba(255,255,255,.07)" }, g);
+      el("rect", { x: shareX, y: mid - 3, width: Math.max(2, shareW * r.share / shareMax), height: 6, rx: 3, fill: THEME.inkSubtle }, g);
+      el("text", { x: shareX + shareW + 10, y: mid + 4.5, fill: THEME.inkMuted, "font-size": "13", class: "mono" }, g).textContent = fmtPct(r.share);
+
+      var hit = el("rect", { x: 0, y: y, width: W, height: rowH, fill: "transparent", style: "cursor:default" }, g);
+      function show(ev) {
+        bg.setAttribute("fill", "rgba(255,255,255,.04)");
+        tip.innerHTML =
+          '<div class="t-head">' + esc(r.name) + " · " + esc(WINDOWS[w].label) + "</div>" +
+          '<div class="t-row"><span>Share now</span><span>' + fmtPct(r.share) + "</span></div>" +
+          '<div class="t-row"><span>Prior period</span><span>' + fmtPct(r.prev) + "</span></div>" +
+          '<div class="t-row"><span>Change</span><span class="' + cls(r.delta) + '">' + fmtPP(r.delta) + "</span></div>" +
+          (isNum(r.mcapChangePct)
+            ? '<div class="t-row"><span>Category mcap 24h</span><span class="' + cls(r.mcapChangePct) + '">' + fmtSignedPct(r.mcapChangePct) + "</span></div>"
+            : "");
+        var box = wrapEl.getBoundingClientRect();
+        var sbox = svg.getBoundingClientRect();
+        var px = (ev.clientX - sbox.left) + wrapEl.scrollLeft;
+        var py = (sbox.top - box.top) + (y / H) * sbox.height;
+        var maxPx = Math.max(wrapEl.scrollWidth, box.width) - 110;
+        tip.style.left = Math.min(Math.max(px, 110), maxPx) + "px";
+        tip.style.top = Math.max(py, 104) + "px";
+        tip.classList.add("on");
+      }
+      hit.addEventListener("mousemove", show);
+      hit.addEventListener("mouseleave", function () { bg.setAttribute("fill", "rgba(255,255,255,0)"); tip.classList.remove("on"); });
+    });
+
+    $("rot-period").textContent = "· " + WINDOWS[w].label + " vs " + WINDOWS[w].prior;
+    var gainers = rows.filter(function (r) { return r.delta > 0; }).length;
+    $("rot-summary").textContent = gainers + " gaining · " + (rows.length - gainers) + " losing";
+
+    table.innerHTML = "<thead><tr><th>Category</th><th>Share now</th><th>Prior</th><th>Change (pp)</th><th>Category mcap 24h</th><th>Relative</th></tr></thead>";
+    var tb = h("tbody", null, null, table);
+    rows.forEach(function (r) {
+      var tr = h("tr", null, null, tb);
+      h("td", null, esc(r.name), tr);
+      h("td", "num", fmtPct(r.share), tr);
+      h("td", "num", fmtPct(r.prev), tr);
+      h("td", "num " + cls(r.delta), fmtPP(r.delta), tr);
+      h("td", "num " + cls(r.mcapChangePct), fmtSignedPct(r.mcapChangePct), tr);
+      var td = h("td", null, null, tr);
+      var bar = h("span", "mini-bar", null, td);
+      var fill = h("i", null, null, bar);
+      fill.style.width = (Math.abs(r.delta) / domain * 100).toFixed(1) + "%";
+      fill.style.background = r.delta >= 0 ? "var(--gain)" : "var(--loss)";
+    });
+    var tr = h("tr", null, null, tb);
+    h("td", "total", "Basket total", tr);
+    h("td", "num total", fmtPct(rows.reduce(function (s, r) { return s + r.share; }, 0)), tr);
+    h("td", "num total", fmtPct(rows.reduce(function (s, r) { return s + r.prev; }, 0)), tr);
+    h("td", "num total", "0.00pp", tr);
+    h("td", "num total", DASH, tr);
+    h("td", null, "", tr);
+  }
+
+  /* ------------------------------ 02 survival ------------------------------ */
+  function renderSurvivalLegend() {
+    var box = $("surv-legend");
+    box.innerHTML = "";
+    if (!SURV.available) { box.hidden = true; return; }
+    box.hidden = false;
+    SURV.groups.forEach(function (g) {
+      var b = h("button", "chip", null, box);
+      b.type = "button";
+      b.setAttribute("aria-pressed", state.hidden[g.id] ? "false" : "true");
+      b.innerHTML = '<span class="swatch" style="background:' + g.hex + '"></span>' + esc(g.name) +
+        ' <span class="mono" style="color:var(--ink-subtle)">' + fmtInt(g.n) + "</span>";
+      b.addEventListener("click", function () {
+        var visible = SURV.groups.filter(function (x) { return !state.hidden[x.id]; }).length;
+        if (!state.hidden[g.id] && visible <= 1) return; // keep at least one
+        state.hidden[g.id] = !state.hidden[g.id];
+        renderSurvivalLegend();
+        renderSurvival();
+        drawPoster();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderSnapshot() {
+    var box = $("surv-snapshot");
+    if (!box) return;
+    if (!POOLS) { box.innerHTML = ""; return; }
+    var lps = (POOLS.launchpads || []).slice().sort(function (a, b) { return b.n - a.n; });
+    var maxN = lps.length ? Math.max.apply(null, lps.map(function (x) { return x.n; })) : 1;
+    var html = '<div class="dist">' +
+      '<div class="dist-row dist-head"><span>Launchpad</span><span>Pools observed</span><span class="d-num">Count · share</span><span class="d-num">Reserve</span><span class="d-num d-hide">24h volume</span></div>';
+    lps.forEach(function (p) {
+      html += '<div class="dist-row"><span class="d-name">' + esc(p.name) + "</span>" +
+        '<span class="dist-track"><i style="width:' + (p.n / maxN * 100).toFixed(1) + '%"></i></span>' +
+        '<span class="d-num">' + fmtInt(p.n) + " · " + fmtPct(p.sharePct) + "</span>" +
+        '<span class="d-num">' + fmtUsd(p.reserveUsd) + "</span>" +
+        '<span class="d-num d-hide">' + fmtUsd(p.volume24hUsd) + "</span></div>";
+    });
+    html += "</div>";
+
+    var buckets = POOLS.liquidityBuckets || [];
+    if (buckets.length) {
+      html += '<div class="buckets">' + buckets.map(function (b) {
+        return '<div class="bucket"><span class="b-label">' + esc(b.label) + "</span>" +
+          '<span class="b-val num">' + fmtInt(b.n) + "</span>" +
+          '<span class="b-sub">' + fmtPct(b.sharePct) + " of observed</span></div>";
+      }).join("") + "</div>";
+    }
+    html += '<p class="basis"><b>Snapshot, not survival</b> — ' + fmtInt(POOLS.total) + " pools created in the covered window, " +
+      fmtInt(POOLS.alive) + " alive (" + fmtPct(POOLS.aliveRatePct) + ") and " + fmtInt(POOLS.dormant) + " dormant at observation time" +
+      (isNum(COVERAGE.spanMinutes) ? ", over " + COVERAGE.spanMinutes + " minutes of coverage" : "") +
+      (isNum(COVERAGE.perHourEstimate) ? " (~" + fmtInt(COVERAGE.perHourEstimate) + " pools/hour)" : "") +
+      ". Alive rule: " + esc(SURV.aliveRule || DASH) + ". This is not a 24h or 7d total and not a survival rate.</p>";
+    box.innerHTML = html;
+  }
+
+  function renderSurvival() {
+    var svg = $("surv-svg"), empty = $("surv-empty"), chart = $("surv-chart"), t = $("surv-table");
+    $("surv-sub").innerHTML = "Of every pool created in a cohort, what fraction is still alive on each day after launch — grouped by the launchpad that created it. " +
+      "Survival needs a cohort observed again on a later day, so it stays empty until the archive is deep enough.";
+
+    if (!SURV.available) {
+      svg.innerHTML = "";
+      chart.hidden = true;
+      $("surv-cohort").textContent = "no cohort yet";
+      $("surv-horizon").textContent = "· day 0 → day " + SURV.horizon;
+      $("surv-hint").textContent = ACCUM;
+      renderEmpty(empty, {
+        kicker: ACCUM,
+        title: "Day-" + SURV.horizon + " survival is not computable yet",
+        body: accumText(SURV.earliest, "A day-" + SURV.horizon + " survival rate") +
+          " No modelled or extrapolated curve is drawn — the panel stays empty on purpose.",
+        meta: (SURV.earliest ? "earliest available: " + SURV.earliest : "") +
+          (SURV.reason ? " · reason: " + SURV.reason : "") +
+          (AVAIL["survival.7d"] && AVAIL["survival.7d"].method ? " · method: " + AVAIL["survival.7d"].method : "")
+      });
+      renderSnapshot();
+
+      t.innerHTML = "<thead><tr><th>Launchpad</th><th>Pools observed</th><th>Share of observed</th><th>Reserve</th><th>24h volume</th><th>Day-" + SURV.horizon + " survival</th></tr></thead>";
+      var tb = h("tbody", null, null, t);
+      (POOLS ? POOLS.launchpads || [] : []).slice().sort(function (a, b) { return b.n - a.n; }).forEach(function (p) {
+        var tr = h("tr", null, null, tb);
+        h("td", null, esc(p.name), tr);
+        h("td", "num", fmtInt(p.n), tr);
+        h("td", "num", fmtPct(p.sharePct), tr);
+        h("td", "num", fmtUsd(p.reserveUsd), tr);
+        h("td", "num", fmtUsd(p.volume24hUsd), tr);
+        h("td", "num flat", ACCUM, tr);
+      });
+      if (POOLS) {
+        var tr2 = h("tr", null, null, tb);
+        h("td", "total", "Observed total", tr2);
+        h("td", "num total", fmtInt(POOLS.total), tr2);
+        h("td", "num total", "100.00%", tr2);
+        h("td", "num total", fmtUsd((POOLS.launchpads || []).reduce(function (s, p) { return s + p.reserveUsd; }, 0)), tr2);
+        h("td", "num total", fmtUsd((POOLS.launchpads || []).reduce(function (s, p) { return s + p.volume24hUsd; }, 0)), tr2);
+        h("td", "num total flat", ACCUM, tr2);
+      }
+      return;
+    }
+
+    // --- history exists: draw the step curves ---
+    chart.hidden = false;
+    empty.hidden = true;
+    empty.innerHTML = "";
+    svg.innerHTML = "";
+    $("surv-hint").textContent = "click a launchpad to isolate";
+    renderSnapshot();
+
+    var Hd = SURV.horizon;
+    var W = 960, H = 430, m = { l: 58, r: 34, t: 30, b: 46 };
+    var pw = W - m.l - m.r, ph = H - m.t - m.b;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var x = function (d) { return m.l + (d / Hd) * pw; };
+    var y = function (p) { return m.t + (1 - p) * ph; };
+
+    el("title", { id: "surv-title" }, svg).textContent = "New-pool survival curves by launchpad";
+    el("desc", { id: "surv-desc" }, svg).textContent = "Step curves of the share of pools still alive from day 0 to day " +
+      Hd + " for " + SURV.groups.length + " launchpads. Blended day-7 survival " + fmtPct(SURV.d7 * 100) +
+      ", day-" + Hd + " survival " + fmtPct(SURV.d30 * 100) + ".";
+
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (p) {
+      el("line", { x1: m.l, x2: W - m.r, y1: y(p), y2: y(p), stroke: p === 0 ? THEME.axis : THEME.grid, "stroke-width": 1 }, svg);
+      el("text", { x: m.l - 12, y: y(p) + 4, "text-anchor": "end", fill: THEME.inkSubtle, "font-size": "12", class: "mono" }, svg).textContent = Math.round(p * 100) + "%";
+    });
+    [0, 7, 14, 21, Hd].forEach(function (d) {
+      el("line", { x1: x(d), x2: x(d), y1: m.t, y2: y(0), stroke: "rgba(255,255,255,.05)", "stroke-width": 1 }, svg);
+      el("text", { x: x(d), y: y(0) + 20, "text-anchor": "middle", fill: THEME.inkSubtle, "font-size": "12", class: "mono" }, svg).textContent = "d" + d;
+    });
+    el("text", { x: m.l + pw / 2, y: H - 6, "text-anchor": "middle", fill: THEME.inkTertiary, "font-size": "12", class: "mono", "letter-spacing": ".4" }, svg).textContent = "DAYS SINCE POOL CREATION";
+    el("text", { x: m.l - 44, y: m.t - 12, fill: THEME.inkTertiary, "font-size": "12", class: "mono", "letter-spacing": ".4" }, svg).textContent = "ALIVE";
+
+    [[7, SURV.d7, "start"], [Hd, SURV.d30, "end"]].forEach(function (mk) {
+      var d = mk[0], p = mk[1];
+      el("line", { x1: x(d), x2: x(d), y1: m.t - 4, y2: y(0), stroke: "rgba(255,255,255,.34)", "stroke-width": 1, "stroke-dasharray": "3 5" }, svg);
+      el("circle", { cx: x(d), cy: y(p), r: 4.5, fill: THEME.bg, stroke: THEME.ink, "stroke-width": 1.6 }, svg);
+      el("text", {
+        x: x(d) + (mk[2] === "end" ? -8 : 8), y: m.t - 12,
+        "text-anchor": mk[2] === "end" ? "end" : "start",
+        fill: THEME.ink, "font-size": "12", "font-weight": "600", class: "mono"
+      }, svg).textContent = "blended d" + d + " " + fmtPct(p * 100);
+    });
+
+    SURV.groups.forEach(function (g) {
+      if (state.hidden[g.id]) return;
+      var d = "";
+      for (var t2 = 0; t2 <= Hd; t2++) {
+        d += (t2 === 0 ? "M" : "L") + x(t2).toFixed(2) + " " + y(g.curve[t2]).toFixed(2);
+        if (t2 < Hd) d += " L" + x(t2 + 1).toFixed(2) + " " + y(g.curve[t2]).toFixed(2);
+      }
+      var area = d + " L" + x(Hd).toFixed(2) + " " + y(0) + " L" + x(0) + " " + y(0) + " Z";
+      el("path", { d: area, fill: g.hex, "fill-opacity": ".055" }, svg);
+      el("path", { d: d, fill: "none", stroke: g.hex, "stroke-width": 2.2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+      el("circle", { cx: x(7), cy: y(g.d7), r: 3, fill: g.hex }, svg);
+      el("circle", { cx: x(Hd), cy: y(g.d30), r: 3, fill: g.hex }, svg);
+    });
+
+    var cross = el("line", { x1: 0, x2: 0, y1: m.t, y2: y(0), stroke: "rgba(255,255,255,.45)", "stroke-width": 1, opacity: 0 }, svg);
+    var dots = SURV.groups.map(function (g) {
+      return el("circle", { r: 4, fill: THEME.bg, stroke: g.hex, "stroke-width": 2, opacity: 0 }, svg);
+    });
+    var hit = el("rect", { x: m.l, y: m.t, width: pw, height: ph, fill: "transparent" }, svg);
+    var tip = $("surv-tip"), wrapEl = $("surv-chart");
+
+    hit.addEventListener("mousemove", function (ev) {
+      var box = wrapEl.getBoundingClientRect();
+      var sbox = svg.getBoundingClientRect();
+      var sx = (ev.clientX - sbox.left) / sbox.width * W;
+      var day = Math.max(0, Math.min(Hd, Math.round((sx - m.l) / pw * Hd)));
+      cross.setAttribute("x1", x(day)); cross.setAttribute("x2", x(day)); cross.setAttribute("opacity", 1);
+      var vis = SURV.groups.filter(function (g) { return !state.hidden[g.id]; });
+      vis.forEach(function (g) {
+        var c = dots[SURV.groups.indexOf(g)];
+        c.setAttribute("cx", x(day)); c.setAttribute("cy", y(g.curve[day])); c.setAttribute("opacity", 1);
+      });
+      SURV.groups.forEach(function (g, i) { if (state.hidden[g.id]) dots[i].setAttribute("opacity", 0); });
+      var rowsHtml = vis.slice().sort(function (a, b) { return b.curve[day] - a.curve[day]; }).map(function (g) {
+        return '<div class="t-row"><span class="t-name"><span class="swatch" style="background:' + g.hex + '"></span>' +
+          esc(g.name) + "</span><span>" + fmtPct(g.curve[day] * 100) + "</span></div>";
+      }).join("");
+      tip.innerHTML = '<div class="t-head">Day ' + day + " after launch</div>" + rowsHtml +
+        '<div class="t-row" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.12)">' +
+        "<span>Blended cohort</span><span>" + fmtPct(SURV.blended[day] * 100) + "</span></div>";
+      var px = (x(day) / W) * sbox.width + (sbox.left - box.left) + wrapEl.scrollLeft;
+      var maxPx = Math.max(wrapEl.scrollWidth, box.width) - 120;
+      tip.style.left = Math.min(Math.max(px, 120), maxPx) + "px";
+      tip.style.top = Math.max((sbox.top - box.top) + (m.t / H) * sbox.height, 118) + "px";
+      tip.classList.add("on");
+    });
+    hit.addEventListener("mouseleave", function () {
+      cross.setAttribute("opacity", 0);
+      dots.forEach(function (c) { c.setAttribute("opacity", 0); });
+      tip.classList.remove("on");
+    });
+
+    t.innerHTML = "<thead><tr><th>Launchpad</th><th>Cohort pools</th><th>Day 7</th><th>Day " + Hd + "</th><th>Median survival</th><th>Day-7 retention</th></tr></thead>";
+    var tb2 = h("tbody", null, null, t);
+    SURV.groups.forEach(function (g) {
+      var tr = h("tr", null, null, tb2);
+      h("td", null, '<span class="swatch" style="background:' + g.hex + ';margin-right:8px"></span>' + esc(g.name), tr);
+      h("td", "num", fmtInt(g.n), tr);
+      h("td", "num", fmtPct(g.d7 * 100), tr);
+      h("td", "num", fmtPct(g.d30 * 100), tr);
+      h("td", "num", g.median.toFixed(1) + " d", tr);
+      var td = h("td", null, null, tr);
+      var bar = h("span", "mini-bar", null, td);
+      var fill = h("i", null, null, bar);
+      fill.style.width = (g.d7 * 100).toFixed(1) + "%";
+      fill.style.background = g.hex;
+    });
+    var tr3 = h("tr", null, null, tb2);
+    h("td", "total", "Blended cohort", tr3);
+    h("td", "num total", fmtInt(SURV.nTotal), tr3);
+    h("td", "num total", fmtPct(SURV.d7 * 100), tr3);
+    h("td", "num total", fmtPct(SURV.d30 * 100), tr3);
+    h("td", "num total", medianSurvival(SURV.blended).toFixed(1) + " d", tr3);
+    h("td", null, "", tr3);
+
+    $("surv-cohort").textContent = fmtInt(SURV.nTotal) + " pools · " + SURV.horizon + "-day cohort";
+    $("surv-horizon").textContent = "· day 0 → day " + SURV.horizon;
+  }
+
+  /* ------------------------------ 03 poster (canvas) ------------------------------ */
+  var FONT = '"Inter","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+  var MONO = '"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace';
+
+  function rr(g, x, y, w, h, r) {
+    g.beginPath();
+    if (g.roundRect) { g.roundRect(x, y, w, h, r); return; }
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+  function txt(g, s, x, y, o) {
+    o = o || {};
+    g.font = (o.weight || 500) + " " + (o.size || 16) + "px " + (o.mono ? MONO : FONT);
+    g.fillStyle = o.color || THEME.ink;
+    g.textAlign = o.align || "left";
+    g.textBaseline = o.baseline || "alphabetic";
+    if ("letterSpacing" in g) g.letterSpacing = (o.ls || 0) + "px";
+    g.fillText(String(s), x, y);
+    if ("letterSpacing" in g) g.letterSpacing = "0px";
+  }
+  function wrap(g, text, maxW) {
+    var words = String(text).split(" "), lines = [], cur = "";
+    for (var i = 0; i < words.length; i++) {
+      var t = cur ? cur + " " + words[i] : words[i];
+      if (g.measureText(t).width > maxW && cur) { lines.push(cur); cur = words[i]; }
+      else cur = t;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function hairline(g, x1, y, x2, alpha) {
+    g.strokeStyle = "rgba(255,255,255," + (alpha == null ? 0.1 : alpha) + ")";
+    g.lineWidth = 1;
+    g.beginPath(); g.moveTo(x1, y + 0.5); g.lineTo(x2, y + 0.5); g.stroke();
+  }
+  function panel(g, x, y, w, h, r, fill, stroke) {
+    rr(g, x, y, w, h, r);
+    g.fillStyle = fill; g.fill();
+    g.strokeStyle = stroke; g.lineWidth = 1; g.stroke();
+  }
+
+  function drawPoster() {
+    var c = $("poster-canvas");
+    if (!c) return;
+    var g = c.getContext("2d");
+    var W = 1080, H = 1350, P = 64, CW = W - P * 2;
+    var w = state.window, info = winInfo(w), rows = rotationRows(w), hl = D.headline || {}, m = D.meta;
+
+    // ---- background: flat near-black canvas, hairline grid, no gradients ----
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.fillStyle = THEME.bg; g.fillRect(0, 0, W, H);
+    g.strokeStyle = "rgba(255,255,255,0.03)"; g.lineWidth = 1;
+    for (var gx = P; gx < W; gx += 48) { g.beginPath(); g.moveTo(gx + 0.5, 0); g.lineTo(gx + 0.5, H); g.stroke(); }
+    for (var gy = 48; gy < H; gy += 48) { g.beginPath(); g.moveTo(0, gy + 0.5); g.lineTo(W, gy + 0.5); g.stroke(); }
+    // brand rule: short lavender segment on a hairline
+    g.fillStyle = THEME.hairline; g.fillRect(0, 0, W, 2);
+    g.fillStyle = THEME.accent; g.fillRect(0, 0, 120, 2);
+
+    // ---- header ----
+    var y = 86;
+    rr(g, P, y - 22, 34, 34, 8);
+    g.fillStyle = THEME.accent; g.fill();
+    g.strokeStyle = THEME.hairlineStrong; g.lineWidth = 1; g.stroke();
+    g.strokeStyle = "#fff"; g.lineWidth = 2.2; g.lineCap = "round";
+    g.beginPath(); g.moveTo(P + 8, y + 2); g.bezierCurveTo(P + 16, y + 2, P + 17, y - 11, P + 22, y - 11); g.bezierCurveTo(P + 25, y - 11, P + 26, y - 5, P + 28, y - 5); g.stroke();
+    g.fillStyle = THEME.accentHover; g.beginPath(); g.arc(P + 28, y - 5, 2.4, 0, Math.PI * 2); g.fill();
+
+    txt(g, "LONG TAIL DAILY", P + 48, y - 3, { size: 17, weight: 600, ls: 3.2 });
+    txt(g, "Solana long-tail market brief", P + 48, y + 16, { size: 13, color: THEME.inkSubtle });
+    txt(g, "No. " + m.edition, W - P, y - 3, { size: 15, weight: 600, align: "right", mono: true, color: THEME.inkMuted });
+    txt(g, longDate(m.date), W - P, y + 16, { size: 13, align: "right", color: THEME.inkSubtle });
+    y += 44;
+    hairline(g, P, y, W - P, 0.14);
+
+    // ---- takeaway ----
+    y += 40;
+    txt(g, "AUTO TAKEAWAY · " + WINDOWS[w].label.toUpperCase() + " WINDOW", P, y, { size: 12.5, weight: 500, ls: 2.4, mono: true, color: THEME.accentHover });
+    y += 50;
+    var sizes = [38, 33, 29, 26], size = 38, lines = [];
+    for (var si = 0; si < sizes.length; si++) {
+      size = sizes[si];
+      g.font = "600 " + size + "px " + FONT;
+      lines = wrap(g, takeawayText(w), CW);
+      if (lines.length <= 5) break;
+    }
+    var lh = Math.round(size * 1.28);
+    var shown = Math.min(lines.length, 6);
+    lines.slice(0, shown).forEach(function (ln, i) {
+      txt(g, ln, P, y + i * lh, { size: size, weight: 600, color: i === 0 ? THEME.ink : THEME.inkMuted });
+    });
+    y += (shown - 1) * lh + 40;
+
+    // ---- KPI tiles ----
+    var up = rows.length ? rows[0] : null, down = rows.length ? rows[rows.length - 1] : null;
+    var tiles = [
+      { l: "TRACKED BASKET MCAP", v: fmtUsd(isNum(hl.trackedNarrativeMcapUsd) ? hl.trackedNarrativeMcapUsd : DENOM_USD), f: (TRACKED ? TRACKED + " categories" : "market-cap sum") },
+      { l: "TOP ROTATION", v: up ? up.name : ACCUM, f: up ? fmtPP(up.delta) + " · " + down.name + " " + fmtPP(down.delta) : "earliest " + (info.earliest || DASH) },
+      { l: "NEW POOLS OBSERVED", v: POOLS ? fmtInt(POOLS.total) : DASH, f: isNum(COVERAGE.spanMinutes) ? COVERAGE.spanMinutes + "-min window" : "same-day union" },
+      { l: "DAY-7 SURVIVAL", v: SURV.available ? fmtPct(SURV.d7 * 100) : ACCUM, f: SURV.available ? "day " + SURV.horizon + " " + fmtPct(SURV.d30 * 100) : "earliest " + (SURV.earliest || DASH) }
+    ];
+    var gap = 16, tw = (CW - gap * 3) / 4, th = 128;
+    tiles.forEach(function (t, i) {
+      var tx = P + i * (tw + gap);
+      panel(g, tx, y, tw, th, 12, THEME.surface1, THEME.hairline);
+      g.fillStyle = "rgba(255,255,255,0.05)"; g.fillRect(tx + 1, y + 1, tw - 2, 1);
+      txt(g, t.l, tx + 16, y + 32, { size: 11, weight: 500, ls: 1.6, mono: true, color: THEME.inkSubtle });
+      var vSize = t.v.length > 9 ? 19 : t.v.length > 6 ? 26 : 34;
+      txt(g, t.v, tx + 16, y + 76, { size: vSize, weight: 600 });
+      txt(g, t.f, tx + 16, y + 106, { size: 13, color: THEME.inkMuted, mono: true });
+    });
+    y += th + 40;
+
+    // ---- rotation block ----
+    hairline(g, P, y - 14, W - P, 0.12);
+    txt(g, "01", P, y + 12, { size: 12.5, weight: 600, mono: true, color: THEME.accentHover, ls: 1.6 });
+    txt(g, "Narrative sector rotation", P + 34, y + 12, { size: 19, weight: 600 });
+    txt(g, "share of " + BASKET + " " + BASIS + ", " + WINDOWS[w].label + " vs " + WINDOWS[w].prior, W - P, y + 12, { size: 12.5, align: "right", color: THEME.inkSubtle });
+    y += 54;
+
+    if (!info.available) {
+      panel(g, P, y - 6, CW, 104, 12, THEME.surface1, THEME.hairlineStrong);
+      txt(g, ACCUM.toUpperCase(), P + 22, y + 26, { size: 12, weight: 600, ls: 1.6, mono: true, color: THEME.inkMuted });
+      txt(g, WINDOWS[w].label + " rotation is not computable yet", P + 22, y + 58, { size: 20, weight: 500 });
+      txt(g, "Daily archives started " + m.date + (info.earliest ? " · earliest available " + info.earliest : "") + " · no synthetic series drawn", P + 22, y + 82, { size: 13, color: THEME.inkSubtle });
+      y += 104 + 30;
+    } else {
+      var maxAbs = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.delta); }));
+      var domain = niceCeil(maxAbs);
+      var shareMax = Math.max.apply(null, rows.map(function (r) { return r.share; }));
+      var zl = P + 178, zr = P + 640, cx = (zl + zr) / 2, half = (zr - zl) / 2;
+      var rowH = 36, barH = 13;
+      txt(g, "CATEGORY", P, y - 6, { size: 10.5, ls: 1.6, mono: true, color: THEME.inkTertiary });
+      txt(g, "SHARE CHANGE (pp)", cx, y - 6, { size: 10.5, ls: 1.6, mono: true, color: THEME.inkTertiary, align: "center" });
+      txt(g, "SHARE", W - P, y - 6, { size: 10.5, ls: 1.6, mono: true, color: THEME.inkTertiary, align: "right" });
+      y += 8;
+      rows.forEach(function (r, i) {
+        var ry = y + i * rowH, mid = ry + rowH / 2;
+        txt(g, r.name, P, mid + 5, { size: 15, weight: 500 });
+        var len = Math.abs(r.delta) / domain * half;
+        var col = r.delta >= 0 ? THEME.gain : THEME.loss;
+        var gr = g.createLinearGradient(r.delta >= 0 ? cx : cx - len, 0, r.delta >= 0 ? cx + len : cx, 0);
+        gr.addColorStop(0, r.delta >= 0 ? THEME.gainSoft : THEME.loss);
+        gr.addColorStop(1, r.delta >= 0 ? THEME.gain : THEME.lossSoft);
+        g.fillStyle = gr;
+        rr(g, r.delta >= 0 ? cx : cx - len, mid - barH / 2, Math.max(len, 2), barH, 3); g.fill();
+        if (r.delta >= 0) txt(g, fmtPP(r.delta), cx + len + 10, mid + 5, { size: 13.5, weight: 600, mono: true, color: col });
+        else txt(g, fmtPP(r.delta), cx - len - 10, mid + 5, { size: 13.5, weight: 600, mono: true, color: col, align: "right" });
+        var sw = 96, sx = W - P - 62 - sw;
+        rr(g, sx, mid - 3, sw, 6, 3); g.fillStyle = THEME.surface2; g.fill();
+        rr(g, sx, mid - 3, Math.max(3, sw * r.share / shareMax), 6, 3); g.fillStyle = THEME.inkSubtle; g.fill();
+        txt(g, fmtPct(r.share), W - P, mid + 5, { size: 13.5, mono: true, color: THEME.inkMuted, align: "right" });
+      });
+      g.strokeStyle = "rgba(255,255,255,0.2)"; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(cx + 0.5, y - 4); g.lineTo(cx + 0.5, y + rows.length * rowH - 6); g.stroke();
+      y += rows.length * rowH + 26;
+      txt(g, "Denominator: " + DENOM_LABEL + (isNum(DENOM_USD) ? " = " + fmtUsd(DENOM_USD) : ""), P, y, { size: 11.5, color: THEME.inkTertiary });
+      y += 26;
+    }
+
+    // ---- survival block ----
+    hairline(g, P, y - 14, W - P, 0.12);
+    txt(g, "02", P, y + 12, { size: 12.5, weight: 600, mono: true, color: THEME.accentHover, ls: 1.6 });
+    txt(g, "New-pool survival", P + 34, y + 12, { size: 19, weight: 600 });
+    txt(g, SURV.available ? fmtInt(SURV.nTotal) + " pools · " + SURV.horizon + "-day cohort" : "no cohort yet", W - P, y + 12, { size: 12.5, align: "right", color: THEME.inkSubtle });
+    y += 34;
+
+    if (!SURV.available) {
+      panel(g, P, y, CW, 108, 12, THEME.surface1, THEME.hairlineStrong);
+      txt(g, ACCUM.toUpperCase(), P + 22, y + 30, { size: 12, weight: 600, ls: 1.6, mono: true, color: THEME.inkMuted });
+      txt(g, "Day-" + SURV.horizon + " survival needs archived cohorts", P + 22, y + 60, { size: 20, weight: 500 });
+      txt(g, "earliest available " + (SURV.earliest || DASH) + " · no modelled curve drawn", P + 22, y + 84, { size: 13, color: THEME.inkSubtle });
+      y += 108 + 14;
+      if (POOLS) {
+        txt(g, "Observed today (snapshot, not survival): " + fmtInt(POOLS.total) + " pools · " +
+          fmtInt(POOLS.alive) + " alive (" + fmtPct(POOLS.aliveRatePct) + ")" +
+          (isNum(COVERAGE.spanMinutes) ? " · " + COVERAGE.spanMinutes + "-min coverage" : ""), P, y + 16, { size: 13, color: THEME.inkMuted });
+        y += 34;
+      }
+    } else {
+      var pm = { l: P + 46, r: P, t: y + 8, b: y + 178 };
+      var pw = W - pm.l - pm.r, ph = pm.b - pm.t;
+      var X = function (d) { return pm.l + (d / SURV.horizon) * pw; };
+      var Y = function (p) { return pm.t + (1 - p) * ph; };
+      [0, 0.5, 1].forEach(function (p) {
+        g.strokeStyle = p === 0 ? "rgba(255,255,255,0.2)" : "rgba(255,255,255,0.07)";
+        g.beginPath(); g.moveTo(pm.l, Y(p) + 0.5); g.lineTo(pm.l + pw, Y(p) + 0.5); g.stroke();
+        txt(g, Math.round(p * 100) + "%", pm.l - 10, Y(p) + 4, { size: 11, mono: true, color: THEME.inkSubtle, align: "right" });
+      });
+      [0, 7, 14, 21, SURV.horizon].forEach(function (d) {
+        txt(g, "d" + d, X(d), pm.b + 20, { size: 11, mono: true, color: THEME.inkSubtle, align: "center" });
+      });
+      SURV.groups.forEach(function (gr) {
+        if (state.hidden[gr.id]) return;
+        g.strokeStyle = gr.hex; g.lineWidth = 2.6; g.lineJoin = "round"; g.lineCap = "round";
+        g.beginPath();
+        for (var t = 0; t <= SURV.horizon; t++) {
+          if (t === 0) g.moveTo(X(t), Y(gr.curve[t]));
+          else { g.lineTo(X(t), Y(gr.curve[t - 1])); g.lineTo(X(t), Y(gr.curve[t])); }
+        }
+        g.stroke();
+      });
+      [[7, SURV.d7, "left"], [SURV.horizon, SURV.d30, "right"]].forEach(function (mk) {
+        g.setLineDash([4, 6]); g.strokeStyle = "rgba(255,255,255,0.34)"; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(X(mk[0]) + 0.5, pm.t - 4); g.lineTo(X(mk[0]) + 0.5, pm.b); g.stroke();
+        g.setLineDash([]);
+        g.fillStyle = THEME.bg; g.strokeStyle = THEME.ink; g.lineWidth = 2;
+        g.beginPath(); g.arc(X(mk[0]), Y(mk[1]), 5, 0, Math.PI * 2); g.fill(); g.stroke();
+        txt(g, "blended d" + mk[0] + " " + fmtPct(mk[1] * 100), X(mk[0]) + (mk[2] === "right" ? -9 : 9), pm.t - 6,
+          { size: 12, weight: 600, mono: true, align: mk[2] === "right" ? "right" : "left" });
+      });
+      var lx = P, ly = pm.b + 48;
+      SURV.groups.forEach(function (gr) {
+        if (state.hidden[gr.id]) return;
+        g.fillStyle = gr.hex; g.beginPath(); g.arc(lx + 5, ly - 4, 5, 0, Math.PI * 2); g.fill();
+        txt(g, gr.name, lx + 16, ly, { size: 13, color: THEME.inkMuted });
+        txt(g, "d7 " + fmtPct(gr.d7 * 100), lx + 16, ly + 18, { size: 11.5, mono: true, color: THEME.inkSubtle });
+        lx += 152;
+      });
+      y = ly + 40;
+    }
+
+    // ---- caliber warning ----
+    if (ANOMALIES.length && info.available) {
+      txt(g, "Caliber warning: " + ANOMALIES.map(function (a) {
+        return a.name + " category mcap " + fmtSignedPct(a.mcapChangePct) + " in 24h";
+      }).join("; ") + " — derived prior share, may reflect reclassification, not price.", P, y + 14, { size: 11.5, color: THEME.inkMuted });
+    }
+
+    // ---- footer ----
+    var fy = H - 62;
+    hairline(g, P, fy - 22, W - P, 0.14);
+    txt(g, "Data: CoinGecko /coins/categories + /global · GeckoTerminal /networks/solana/new_pools · snapshot " + m.date +
+      (m.sample ? "  ·  SAMPLE DATA" : ""), P, fy, { size: 12, color: m.sample ? THEME.warn : THEME.inkSubtle });
+    txt(g, "Alive = " + (SURV.aliveRule || DASH), P, fy + 20, { size: 12, color: THEME.inkTertiary });
+    txt(g, "Not investment advice", W - P, fy + 20, { size: 12, color: THEME.inkTertiary, align: "right" });
+
+    var spec = $("poster-spec");
+    if (spec) {
+      spec.innerHTML =
+        "<li><span>Canvas</span><span class='num'>1080 × 1350 px</span></li>" +
+        "<li><span>Aspect</span><span>4:5 portrait</span></li>" +
+        "<li><span>Rotation window</span><span>" + WINDOWS[w].label + (info.available ? "" : " · " + ACCUM) + "</span></li>" +
+        "<li><span>Snapshot</span><span class='mono'>" + esc(m.date) + " · No. " + esc(m.edition) + "</span></li>" +
+        "<li><span>File</span><span class='mono'>long-tail-daily-" + esc(m.date) + "-" + w + ".png</span></li>";
+    }
+  }
+
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg; t.classList.add("on");
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function () { t.classList.remove("on"); }, 2600);
+  }
+
+  function exportPoster() {
+    drawPoster();
+    var c = $("poster-canvas"), name = "long-tail-daily-" + D.meta.date + "-" + state.window + ".png";
+    function done(url, revoke) {
+      var a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      if (revoke) setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      toast("saved " + name + " · 1080×1350");
+    }
+    if (c.toBlob) c.toBlob(function (b) { if (b) done(URL.createObjectURL(b), true); else done(c.toDataURL("image/png"), false); }, "image/png");
+    else done(c.toDataURL("image/png"), false);
+  }
+  function openPoster() {
+    drawPoster();
+    var c = $("poster-canvas");
+    var w = window.open("", "_blank");
+    if (!w) { toast("popup blocked — use Export instead"); return; }
+    w.document.write('<!doctype html><title>Long Tail Daily poster</title><body style="margin:0;background:' + THEME.bg + ';display:grid;place-items:center">' +
+      '<img style="max-width:100%;height:auto" alt="Long Tail Daily poster" src="' + c.toDataURL("image/png") + '"></body>');
+    w.document.close();
+  }
+
+  /* ------------------------------ 04 archive ------------------------------ */
+  function renderArchive() {
+    var box = $("archive-list");
+    box.innerHTML = "";
+    var cur = h("div", "edition current", null, box);
+    h("span", "e-date", esc(longDate(D.meta.date)), cur);
+    h("span", "e-state", "Published · No. " + D.meta.edition, cur);
+    h("span", "e-body", "Snapshot " + esc(stamp(D.meta.generatedAt)) + ". " +
+      (POOLS ? fmtInt(POOLS.total) + " new pools archived. " : "") + "First archived day.", cur);
+    var foot = h("div", "e-foot", null, cur);
+    h("a", "e-link", "You are here", foot).href = "#top";
+    h("span", "mono", "No. " + D.meta.edition, foot);
+
+    var note = h("div", "edition", null, box);
+    h("span", "e-date", "What unlocks next", note);
+    h("span", "e-state", "Archive accumulating", note);
+    h("span", "e-body", "7-day metrics (rotation, survival, new-pool totals) unlock " +
+      esc(winInfo("7d").earliest || DASH) + "; 30-day metrics unlock " + esc(winInfo("30d").earliest || DASH) +
+      ". Earlier dates have no archived data and are not drawn.", note);
+    var foot2 = h("div", "e-foot", null, note);
+    h("span", null, "daily build required", foot2);
+    h("span", "mono", DASH, foot2);
+  }
+
+  /* ------------------------------ wiring ------------------------------ */
+  function renderAll() {
+    renderChrome();
+    renderHero();
+    renderRotation();
+    renderSurvivalLegend();
+    renderSurvival();
+    renderArchive();
+    drawPoster();
+  }
+
+  function init() {
+    var seg = $("rot-seg");
+    Array.prototype.forEach.call(seg.querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.w === state.window ? "true" : "false");
+      b.addEventListener("click", function () {
+        state.window = b.dataset.w;
+        Array.prototype.forEach.call(seg.querySelectorAll("button"), function (x) {
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        renderHero(); renderRotation(); drawPoster();
+      });
+    });
+    $("btn-export").addEventListener("click", exportPoster);
+    $("btn-open").addEventListener("click", openPoster);
+    renderAll();
+
+    // lightweight self-check, readable from the DOM by automated checks
+    try {
+      var c = $("poster-canvas"), d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+      var lo = 255, hi = 0;
+      for (var i = 0; i < d.length; i += 4 * 1499) { var v = d[i] + d[i + 1] + d[i + 2]; if (v < lo) lo = v; if (v > hi) hi = v; }
+
+      var windows = {};
+      Object.keys(WINDOWS).forEach(function (k) {
+        var info = winInfo(k), rs = rotationRows(k);
+        windows[k] = {
+          available: info.available,
+          earliest: info.earliest,
+          rows: rs.length,
+          shareSum: info.available ? +rs.reduce(function (s, r) { return s + r.share; }, 0).toFixed(2) : null,
+          deltaSum: info.available ? +rs.reduce(function (s, r) { return s + r.delta; }, 0).toFixed(2) : null
+        };
+      });
+
+      var scanIds = ["badges", "takeaway", "lede", "kpis", "rot-sub", "rot-period", "rot-summary", "rot-chart",
+        "rot-table", "rot-basis", "rot-anomaly", "surv-sub", "surv-cohort", "surv-chart", "surv-table",
+        "surv-snapshot", "archive-list", "fine-print", "poster-spec"];
+      var text = scanIds.map(function (id) { var n = $(id); return n ? (n.textContent || "") : ""; }).join(" ");
+      var textIssues = [];
+      ["NaN", "undefined", "Infinity", "[object Object]", "Sample data"].forEach(function (bad) {
+        if (text.indexOf(bad) !== -1) textIssues.push(bad);
+      });
+
+      var shareOk = Object.keys(windows).every(function (k) {
+        var x = windows[k];
+        return !x.available || (Math.abs(x.shareSum - 100) < 0.5 && Math.abs(x.deltaSum) < 0.5);
+      });
+      var sampleBadge = !!$("badges").querySelector(".sample");
+
+      document.documentElement.setAttribute("data-selfcheck", JSON.stringify({
+        ok: window.__ltdErrors.length === 0 && c.width === 1080 && c.height === 1350 && (hi - lo) > 60 &&
+          textIssues.length === 0 && shareOk && !sampleBadge && !SURV.available &&
+          $("surv-svg").querySelectorAll("path").length === 0,
+        errors: window.__ltdErrors,
+        poster: { w: c.width, h: c.height, contrast: hi - lo },
+        sample: !!D.meta.sample,
+        sampleBadge: sampleBadge,
+        shareBasis: D.meta.shareBasis,
+        denominatorUsd: DENOM_USD,
+        windows: windows,
+        survival: { available: SURV.available, earliest: SURV.earliest, paths: $("surv-svg").querySelectorAll("path").length },
+        anomalies: ANOMALIES.map(function (a) { return { id: a.id, mcapChangePct: a.mcapChangePct, deltaPp: a.deltaPp }; }),
+        textIssues: textIssues,
+        rotRows: $("rot-svg").querySelectorAll(".rot-row").length,
+        kpis: $("kpis").children.length,
+        editions: $("archive-list").children.length
+      }));
+    } catch (err) {
+      window.__ltdErrors.push(String(err));
+      document.documentElement.setAttribute("data-selfcheck", JSON.stringify({ ok: false, errors: window.__ltdErrors }));
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,718 @@
+{
+  "meta": {
+    "windowDays": 7,
+    "actualWindowDays": 7,
+    "prevTakenAt": "2026-11-28T00:00:00.000Z",
+    "currTakenAt": "2026-12-05T00:00:00.000Z",
+    "poolsThrough": "2026-12-05",
+    "dataThrough": "2026-12-05",
+    "survivalWindow": {
+      "startDate": "2026-11-22",
+      "endDate": "2026-11-28",
+      "bucketDays": 7
+    },
+    "curveCohortDate": "2026-11-05",
+    "thresholds": {
+      "minReserveUsd": 1000,
+      "minVolume24hUsd": 100,
+      "minTxns24h": 1
+    },
+    "shareBasis": "sum-of-listed-categories"
+  },
+  "rotation": {
+    "rows": [
+      {
+        "id": "artificial-intelligence",
+        "name": "AI",
+        "marketCapPrevUsd": 9932222109,
+        "marketCapCurrUsd": 11487617784,
+        "sharePrevPct": 21.6,
+        "shareCurrPct": 24.41,
+        "deltaPp": 2.82,
+        "mcapChangePct": 15.66,
+        "rankPrev": 1,
+        "rankCurr": 1,
+        "rankChange": 0
+      },
+      {
+        "id": "real-world-assets",
+        "name": "RWA",
+        "marketCapPrevUsd": 4441334669,
+        "marketCapCurrUsd": 4711679852,
+        "sharePrevPct": 9.66,
+        "shareCurrPct": 10.01,
+        "deltaPp": 0.36,
+        "mcapChangePct": 6.09,
+        "rankPrev": 5,
+        "rankCurr": 5,
+        "rankChange": 0
+      },
+      {
+        "id": "ai-meme",
+        "name": "AI Meme",
+        "marketCapPrevUsd": 1104723612,
+        "marketCapCurrUsd": 1301923055,
+        "sharePrevPct": 2.4,
+        "shareCurrPct": 2.77,
+        "deltaPp": 0.36,
+        "mcapChangePct": 17.85,
+        "rankPrev": 10,
+        "rankCurr": 10,
+        "rankChange": 0
+      },
+      {
+        "id": "liquid-staking-tokens",
+        "name": "LST",
+        "marketCapPrevUsd": 3151362910,
+        "marketCapCurrUsd": 3250329124,
+        "sharePrevPct": 6.85,
+        "shareCurrPct": 6.91,
+        "deltaPp": 0.06,
+        "mcapChangePct": 3.14,
+        "rankPrev": 7,
+        "rankCurr": 7,
+        "rankChange": 0
+      },
+      {
+        "id": "payments",
+        "name": "Payments",
+        "marketCapPrevUsd": 4214133555,
+        "marketCapCurrUsd": 4244693174,
+        "sharePrevPct": 9.16,
+        "shareCurrPct": 9.02,
+        "deltaPp": -0.14,
+        "mcapChangePct": 0.73,
+        "rankPrev": 6,
+        "rankCurr": 6,
+        "rankChange": 0
+      },
+      {
+        "id": "decentralized-exchanges",
+        "name": "DEX",
+        "marketCapPrevUsd": 2854075309,
+        "marketCapCurrUsd": 2807943648,
+        "sharePrevPct": 6.21,
+        "shareCurrPct": 5.97,
+        "deltaPp": -0.24,
+        "mcapChangePct": -1.62,
+        "rankPrev": 8,
+        "rankCurr": 8,
+        "rankChange": 0
+      },
+      {
+        "id": "gaming",
+        "name": "Gaming",
+        "marketCapPrevUsd": 2246100365,
+        "marketCapCurrUsd": 2159030906,
+        "sharePrevPct": 4.88,
+        "shareCurrPct": 4.59,
+        "deltaPp": -0.3,
+        "mcapChangePct": -3.88,
+        "rankPrev": 9,
+        "rankCurr": 9,
+        "rankChange": 0
+      },
+      {
+        "id": "decentralized-finance-defi",
+        "name": "DeFi",
+        "marketCapPrevUsd": 7169761098,
+        "marketCapCurrUsd": 7177319187,
+        "sharePrevPct": 15.59,
+        "shareCurrPct": 15.25,
+        "deltaPp": -0.34,
+        "mcapChangePct": 0.11,
+        "rankPrev": 2,
+        "rankCurr": 2,
+        "rankChange": 0
+      },
+      {
+        "id": "decentralized-physical-infrastructure-network",
+        "name": "DePIN",
+        "marketCapPrevUsd": 5275000833,
+        "marketCapCurrUsd": 5165244583,
+        "sharePrevPct": 11.47,
+        "shareCurrPct": 10.98,
+        "deltaPp": -0.49,
+        "mcapChangePct": -2.08,
+        "rankPrev": 4,
+        "rankCurr": 3,
+        "rankChange": 1
+      },
+      {
+        "id": "meme-token",
+        "name": "Meme",
+        "marketCapPrevUsd": 5597279555,
+        "marketCapCurrUsd": 4746252404,
+        "sharePrevPct": 12.17,
+        "shareCurrPct": 10.09,
+        "deltaPp": -2.08,
+        "mcapChangePct": -15.2,
+        "rankPrev": 3,
+        "rankCurr": 4,
+        "rankChange": -1
+      }
+    ],
+    "totalPrevUsd": 45985994015,
+    "totalCurrUsd": 47052033717,
+    "prevCount": 10,
+    "currCount": 10,
+    "prevTakenAt": "2026-11-28T00:00:00.000Z",
+    "currTakenAt": "2026-12-05T00:00:00.000Z"
+  },
+  "top": {
+    "gainers": [
+      {
+        "id": "artificial-intelligence",
+        "name": "AI",
+        "marketCapPrevUsd": 9932222109,
+        "marketCapCurrUsd": 11487617784,
+        "sharePrevPct": 21.6,
+        "shareCurrPct": 24.41,
+        "deltaPp": 2.82,
+        "mcapChangePct": 15.66,
+        "rankPrev": 1,
+        "rankCurr": 1,
+        "rankChange": 0
+      },
+      {
+        "id": "real-world-assets",
+        "name": "RWA",
+        "marketCapPrevUsd": 4441334669,
+        "marketCapCurrUsd": 4711679852,
+        "sharePrevPct": 9.66,
+        "shareCurrPct": 10.01,
+        "deltaPp": 0.36,
+        "mcapChangePct": 6.09,
+        "rankPrev": 5,
+        "rankCurr": 5,
+        "rankChange": 0
+      },
+      {
+        "id": "ai-meme",
+        "name": "AI Meme",
+        "marketCapPrevUsd": 1104723612,
+        "marketCapCurrUsd": 1301923055,
+        "sharePrevPct": 2.4,
+        "shareCurrPct": 2.77,
+        "deltaPp": 0.36,
+        "mcapChangePct": 17.85,
+        "rankPrev": 10,
+        "rankCurr": 10,
+        "rankChange": 0
+      }
+    ],
+    "losers": [
+      {
+        "id": "meme-token",
+        "name": "Meme",
+        "marketCapPrevUsd": 5597279555,
+        "marketCapCurrUsd": 4746252404,
+        "sharePrevPct": 12.17,
+        "shareCurrPct": 10.09,
+        "deltaPp": -2.08,
+        "mcapChangePct": -15.2,
+        "rankPrev": 3,
+        "rankCurr": 4,
+        "rankChange": -1
+      },
+      {
+        "id": "decentralized-physical-infrastructure-network",
+        "name": "DePIN",
+        "marketCapPrevUsd": 5275000833,
+        "marketCapCurrUsd": 5165244583,
+        "sharePrevPct": 11.47,
+        "shareCurrPct": 10.98,
+        "deltaPp": -0.49,
+        "mcapChangePct": -2.08,
+        "rankPrev": 4,
+        "rankCurr": 3,
+        "rankChange": 1
+      },
+      {
+        "id": "decentralized-finance-defi",
+        "name": "DeFi",
+        "marketCapPrevUsd": 7169761098,
+        "marketCapCurrUsd": 7177319187,
+        "sharePrevPct": 15.59,
+        "shareCurrPct": 15.25,
+        "deltaPp": -0.34,
+        "mcapChangePct": 0.11,
+        "rankPrev": 2,
+        "rankCurr": 2,
+        "rankChange": 0
+      }
+    ]
+  },
+  "survival": {
+    "n": 382,
+    "alive": 125,
+    "dormant": 11,
+    "missing": 246,
+    "uncovered": 0,
+    "survivalRate": 32.72,
+    "retentionMedianPct": 86.44,
+    "available": true,
+    "reason": null,
+    "anchorDate": "2026-12-05",
+    "startDate": "2026-11-22",
+    "endDate": "2026-11-28",
+    "horizonDays": 7,
+    "bucketDays": 7
+  },
+  "curve": {
+    "cohortDate": "2026-11-05",
+    "n": 52,
+    "rows": [
+      {
+        "n": 52,
+        "alive": 45,
+        "dormant": 1,
+        "missing": 6,
+        "uncovered": 0,
+        "survivalRate": 86.54,
+        "retentionMedianPct": 97.33,
+        "available": true,
+        "reason": null,
+        "cohortDate": "2026-11-05",
+        "targetDate": "2026-11-06",
+        "horizonDays": 1
+      },
+      {
+        "n": 52,
+        "alive": 28,
+        "dormant": 1,
+        "missing": 23,
+        "uncovered": 0,
+        "survivalRate": 53.85,
+        "retentionMedianPct": 89.72,
+        "available": true,
+        "reason": null,
+        "cohortDate": "2026-11-05",
+        "targetDate": "2026-11-08",
+        "horizonDays": 3
+      },
+      {
+        "n": 52,
+        "alive": 17,
+        "dormant": 1,
+        "missing": 34,
+        "uncovered": 0,
+        "survivalRate": 32.69,
+        "retentionMedianPct": 78.26,
+        "available": true,
+        "reason": null,
+        "cohortDate": "2026-11-05",
+        "targetDate": "2026-11-12",
+        "horizonDays": 7
+      },
+      {
+        "n": 52,
+        "alive": 10,
+        "dormant": 2,
+        "missing": 40,
+        "uncovered": 0,
+        "survivalRate": 19.23,
+        "retentionMedianPct": 67.82,
+        "available": true,
+        "reason": null,
+        "cohortDate": "2026-11-05",
+        "targetDate": "2026-11-19",
+        "horizonDays": 14
+      },
+      {
+        "n": 52,
+        "alive": 5,
+        "dormant": 1,
+        "missing": 46,
+        "uncovered": 0,
+        "survivalRate": 9.62,
+        "retentionMedianPct": 48.26,
+        "available": true,
+        "reason": null,
+        "cohortDate": "2026-11-05",
+        "targetDate": "2026-12-05",
+        "horizonDays": 30
+      }
+    ]
+  },
+  "byLaunchpad": {
+    "through": "2026-12-05",
+    "horizons": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "bucketDays": 7,
+    "columns": [
+      {
+        "horizonDays": 1,
+        "startDate": "2026-11-28",
+        "endDate": "2026-12-04",
+        "n": 333,
+        "survivalRate": 86.79,
+        "available": true
+      },
+      {
+        "horizonDays": 3,
+        "startDate": "2026-11-26",
+        "endDate": "2026-12-02",
+        "n": 352,
+        "survivalRate": 60.51,
+        "available": true
+      },
+      {
+        "horizonDays": 7,
+        "startDate": "2026-11-22",
+        "endDate": "2026-11-28",
+        "n": 382,
+        "survivalRate": 32.72,
+        "available": true
+      },
+      {
+        "horizonDays": 14,
+        "startDate": "2026-11-15",
+        "endDate": "2026-11-21",
+        "n": 340,
+        "survivalRate": 27.35,
+        "available": true
+      },
+      {
+        "horizonDays": 30,
+        "startDate": "2026-10-30",
+        "endDate": "2026-11-05",
+        "n": 382,
+        "survivalRate": 13.87,
+        "available": true
+      }
+    ],
+    "rows": [
+      {
+        "launchpad": "pump.fun",
+        "cells": [
+          {
+            "horizonDays": 1,
+            "startDate": "2026-11-28",
+            "endDate": "2026-12-04",
+            "n": 115,
+            "survivalRate": 86.09
+          },
+          {
+            "horizonDays": 3,
+            "startDate": "2026-11-26",
+            "endDate": "2026-12-02",
+            "n": 129,
+            "survivalRate": 46.51
+          },
+          {
+            "horizonDays": 7,
+            "startDate": "2026-11-22",
+            "endDate": "2026-11-28",
+            "n": 132,
+            "survivalRate": 21.97
+          },
+          {
+            "horizonDays": 14,
+            "startDate": "2026-11-15",
+            "endDate": "2026-11-21",
+            "n": 105,
+            "survivalRate": 16.19
+          },
+          {
+            "horizonDays": 30,
+            "startDate": "2026-10-30",
+            "endDate": "2026-11-05",
+            "n": 145,
+            "survivalRate": 4.14
+          }
+        ]
+      },
+      {
+        "launchpad": "PumpSwap",
+        "cells": [
+          {
+            "horizonDays": 1,
+            "startDate": "2026-11-28",
+            "endDate": "2026-12-04",
+            "n": 61,
+            "survivalRate": 88.52
+          },
+          {
+            "horizonDays": 3,
+            "startDate": "2026-11-26",
+            "endDate": "2026-12-02",
+            "n": 63,
+            "survivalRate": 69.84
+          },
+          {
+            "horizonDays": 7,
+            "startDate": "2026-11-22",
+            "endDate": "2026-11-28",
+            "n": 58,
+            "survivalRate": 20.69
+          },
+          {
+            "horizonDays": 14,
+            "startDate": "2026-11-15",
+            "endDate": "2026-11-21",
+            "n": 61,
+            "survivalRate": 22.95
+          },
+          {
+            "horizonDays": 30,
+            "startDate": "2026-10-30",
+            "endDate": "2026-11-05",
+            "n": 72,
+            "survivalRate": 12.5
+          }
+        ]
+      },
+      {
+        "launchpad": "Raydium",
+        "cells": [
+          {
+            "horizonDays": 1,
+            "startDate": "2026-11-28",
+            "endDate": "2026-12-04",
+            "n": 52,
+            "survivalRate": 84.62
+          },
+          {
+            "horizonDays": 3,
+            "startDate": "2026-11-26",
+            "endDate": "2026-12-02",
+            "n": 58,
+            "survivalRate": 75.86
+          },
+          {
+            "horizonDays": 7,
+            "startDate": "2026-11-22",
+            "endDate": "2026-11-28",
+            "n": 70,
+            "survivalRate": 52.86
+          },
+          {
+            "horizonDays": 14,
+            "startDate": "2026-11-15",
+            "endDate": "2026-11-21",
+            "n": 56,
+            "survivalRate": 39.29
+          },
+          {
+            "horizonDays": 30,
+            "startDate": "2026-10-30",
+            "endDate": "2026-11-05",
+            "n": 47,
+            "survivalRate": 25.53
+          }
+        ]
+      },
+      {
+        "launchpad": "Meteora",
+        "cells": [
+          {
+            "horizonDays": 1,
+            "startDate": "2026-11-28",
+            "endDate": "2026-12-04",
+            "n": 33,
+            "survivalRate": 87.88
+          },
+          {
+            "horizonDays": 3,
+            "startDate": "2026-11-26",
+            "endDate": "2026-12-02",
+            "n": 31,
+            "survivalRate": 70.97
+          },
+          {
+            "horizonDays": 7,
+            "startDate": "2026-11-22",
+            "endDate": "2026-11-28",
+            "n": 38,
+            "survivalRate": 39.47
+          },
+          {
+            "horizonDays": 14,
+            "startDate": "2026-11-15",
+            "endDate": "2026-11-21",
+            "n": 28,
+            "survivalRate": 53.57
+          },
+          {
+            "horizonDays": 30,
+            "startDate": "2026-10-30",
+            "endDate": "2026-11-05",
+            "n": 46,
+            "survivalRate": 30.43
+          }
+        ]
+      },
+      {
+        "launchpad": "Believe",
+        "cells": [
+          {
+            "horizonDays": 1,
+            "startDate": "2026-11-28",
+            "endDate": "2026-12-04",
+            "n": 24,
+            "survivalRate": 87.5
+          },
+          {
+            "horizonDays": 3,
+            "startDate": "2026-11-26",
+            "endDate": "2026-12-02",
+            "n": 32,
+            "survivalRate": 56.25
+          },
+          {
+            "horizonDays": 7,
+            "startDate": "2026-11-22",
+            "endDate": "2026-11-28",
+            "n": 32,
+            "survivalRate": 21.88
+          },
+          {
+            "horizonDays": 14,
+            "startDate": "2026-11-15",
+            "endDate": "2026-11-21",
+            "n": 44,
+            "survivalRate": 11.36
+          },
+          {
+            "horizonDays": 30,
+            "startDate": "2026-10-30",
+            "endDate": "2026-11-05",
+            "n": 31,
+            "survivalRate": 3.23
+          }
+        ]
+      },
+      {
+        "launchpad": "Moonshot",
+        "cells": [
+          {
+            "horizonDays": 1,
+            "startDate": "2026-11-28",
+            "endDate": "2026-12-04",
+            "n": 28,
+            "survivalRate": 92.86
+          },
+          {
+            "horizonDays": 3,
+            "startDate": "2026-11-26",
+            "endDate": "2026-12-02",
+            "n": 20,
+            "survivalRate": 55
+          },
+          {
+            "horizonDays": 7,
+            "startDate": "2026-11-22",
+            "endDate": "2026-11-28",
+            "n": 26,
+            "survivalRate": 23.08
+          },
+          {
+            "horizonDays": 14,
+            "startDate": "2026-11-15",
+            "endDate": "2026-11-21",
+            "n": 20,
+            "survivalRate": 35
+          },
+          {
+            "horizonDays": 30,
+            "startDate": "2026-10-30",
+            "endDate": "2026-11-05",
+            "n": 20,
+            "survivalRate": 5
+          }
+        ]
+      },
+      {
+        "launchpad": "Orca",
+        "cells": [
+          {
+            "horizonDays": 1,
+            "startDate": "2026-11-28",
+            "endDate": "2026-12-04",
+            "n": 20,
+            "survivalRate": 80
+          },
+          {
+            "horizonDays": 3,
+            "startDate": "2026-11-26",
+            "endDate": "2026-12-02",
+            "n": 19,
+            "survivalRate": 73.68
+          },
+          {
+            "horizonDays": 7,
+            "startDate": "2026-11-22",
+            "endDate": "2026-11-28",
+            "n": 26,
+            "survivalRate": 73.08
+          },
+          {
+            "horizonDays": 14,
+            "startDate": "2026-11-15",
+            "endDate": "2026-11-21",
+            "n": 26,
+            "survivalRate": 50
+          },
+          {
+            "horizonDays": 30,
+            "startDate": "2026-10-30",
+            "endDate": "2026-11-05",
+            "n": 21,
+            "survivalRate": 47.62
+          }
+        ]
+      }
+    ]
+  },
+  "headline": {
+    "text": "过去7天，AI 板块份额 +2.82pp 至 24.41%，领跑；Meme 份额 -2.08pp 至 10.09%；Solana 新池 7 日存活率 32.72%（n=382），流动性留存中位数 86.44%。",
+    "gainer": {
+      "id": "artificial-intelligence",
+      "name": "AI",
+      "marketCapPrevUsd": 9932222109,
+      "marketCapCurrUsd": 11487617784,
+      "sharePrevPct": 21.6,
+      "shareCurrPct": 24.41,
+      "deltaPp": 2.82,
+      "mcapChangePct": 15.66,
+      "rankPrev": 1,
+      "rankCurr": 1,
+      "rankChange": 0
+    },
+    "loser": {
+      "id": "meme-token",
+      "name": "Meme",
+      "marketCapPrevUsd": 5597279555,
+      "marketCapCurrUsd": 4746252404,
+      "sharePrevPct": 12.17,
+      "shareCurrPct": 10.09,
+      "deltaPp": -2.08,
+      "mcapChangePct": -15.2,
+      "rankPrev": 3,
+      "rankCurr": 4,
+      "rankChange": -1
+    },
+    "survival": {
+      "n": 382,
+      "alive": 125,
+      "dormant": 11,
+      "missing": 246,
+      "uncovered": 0,
+      "survivalRate": 32.72,
+      "retentionMedianPct": 86.44,
+      "available": true,
+      "reason": null,
+      "anchorDate": "2026-12-05",
+      "startDate": "2026-11-22",
+      "endDate": "2026-11-28",
+      "horizonDays": 7,
+      "bucketDays": 7
+    }
+  }
+}

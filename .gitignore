@@ -1,0 +1,6 @@
+.env
+*.local
+.cache/
+data/.cache/
+node_modules/
+docs/*.log
