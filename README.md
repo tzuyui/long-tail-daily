@@ -7,7 +7,7 @@ CoinGecko + GeckoTerminal data.
 Built for the CoinGecko **Long Tail** hackathon (Analytics, Data & Media track).
 
 - **Live demo:** https://tzuyui.github.io/long-tail-daily/
-- **Snapshot:** the page is a static snapshot of real data (2026-12-08 live
+- **Snapshot:** the page is a static snapshot of real data (2026-12-12 live
   fetch, refreshed before submission) — judges need no API key to view it.
 
 ## What it shows

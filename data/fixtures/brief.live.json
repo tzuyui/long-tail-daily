@@ -1,8 +1,8 @@
 {
   "meta": {
     "edition": "001",
-    "date": "2026-12-09",
-    "generatedAt": "2026-12-09T02:02:49.111Z",
+    "date": "2026-12-12",
+    "generatedAt": "2026-12-12T02:02:44.142Z",
     "sample": false,
     "chain": "Solana",
     "windowDefault": "24h",
@@ -11,16 +11,16 @@
     "shareBasisDenominator": "sum of market_cap of the 8 narrative categories",
     "windowDays": 1,
     "actualWindowDays": 1,
-    "prevTakenAt": "2026-12-08T02:02:50.271Z",
-    "currTakenAt": "2026-12-09T02:02:50.271Z",
-    "poolsThrough": "2026-12-09",
-    "dataThrough": "2026-12-09",
+    "prevTakenAt": "2026-12-11T02:02:45.504Z",
+    "currTakenAt": "2026-12-12T02:02:45.504Z",
+    "poolsThrough": "2026-12-12",
+    "dataThrough": "2026-12-12",
     "survivalWindow": {
-      "startDate": "2026-11-26",
-      "endDate": "2026-12-02",
+      "startDate": "2026-11-29",
+      "endDate": "2026-12-05",
       "bucketDays": 7
     },
-    "curveCohortDate": "2026-11-09",
+    "curveCohortDate": "2026-11-12",
     "thresholds": {
       "minReserveUsd": 1000,
       "minVolume24hUsd": 100,
@@ -49,8 +49,8 @@
   },
   "rotation": {
     "basis": "market cap",
-    "denominatorUsd": 161004575212.12244,
-    "prevDenominatorUsd": 159338483131.2349,
+    "denominatorUsd": 162340228943.05316,
+    "prevDenominatorUsd": 159016594716.8082,
     "denominatorLabel": "sum of market_cap of the 8 tracked narrative categories",
     "universe": {
       "kind": "tracked-narratives",
@@ -63,77 +63,77 @@
       {
         "id": "real-world-assets-rwa",
         "name": "RWA",
-        "marketCapPrevUsd": 67832578308.79124,
-        "marketCapCurrUsd": 68924852154.12283,
-        "sharePrevPct": 42.57,
-        "shareCurrPct": 42.81,
+        "marketCapPrevUsd": 67400059374.821846,
+        "marketCapCurrUsd": 69192106389.79335,
+        "sharePrevPct": 42.39,
+        "shareCurrPct": 42.62,
         "deltaPp": 0.24,
-        "mcapChangePct": 1.61,
+        "mcapChangePct": 2.66,
         "rankPrev": 1,
         "rankCurr": 1,
         "rankChange": 0
       },
       {
-        "id": "payment-solutions",
-        "name": "Payments",
-        "marketCapPrevUsd": 1357719031.2781265,
-        "marketCapCurrUsd": 1437313614.2528236,
-        "sharePrevPct": 0.85,
-        "shareCurrPct": 0.89,
-        "deltaPp": 0.04,
-        "mcapChangePct": 5.86,
-        "rankPrev": 7,
-        "rankCurr": 7,
+        "id": "decentralized-finance-defi",
+        "name": "DeFi",
+        "marketCapPrevUsd": 48262336595.17217,
+        "marketCapCurrUsd": 49565501406.096085,
+        "sharePrevPct": 30.35,
+        "shareCurrPct": 30.53,
+        "deltaPp": 0.18,
+        "mcapChangePct": 2.7,
+        "rankPrev": 2,
+        "rankCurr": 2,
         "rankChange": 0
       },
       {
         "id": "socialfi",
         "name": "Social",
-        "marketCapPrevUsd": 1083547285.7640712,
-        "marketCapCurrUsd": 1162055444.1206927,
-        "sharePrevPct": 0.68,
-        "shareCurrPct": 0.72,
-        "deltaPp": 0.04,
-        "mcapChangePct": 7.25,
+        "marketCapPrevUsd": 1108348246.1163478,
+        "marketCapCurrUsd": 1158184439.7029955,
+        "sharePrevPct": 0.7,
+        "shareCurrPct": 0.71,
+        "deltaPp": 0.02,
+        "mcapChangePct": 4.5,
         "rankPrev": 8,
         "rankCurr": 8,
         "rankChange": 0
       },
       {
+        "id": "payment-solutions",
+        "name": "Payments",
+        "marketCapPrevUsd": 1345536252.337556,
+        "marketCapCurrUsd": 1383774667.8661938,
+        "sharePrevPct": 0.85,
+        "shareCurrPct": 0.85,
+        "deltaPp": 0.01,
+        "mcapChangePct": 2.84,
+        "rankPrev": 7,
+        "rankCurr": 7,
+        "rankChange": 0
+      },
+      {
         "id": "gaming",
         "name": "Gaming",
-        "marketCapPrevUsd": 2418893586.749762,
-        "marketCapCurrUsd": 2470389588.330724,
-        "sharePrevPct": 1.52,
-        "shareCurrPct": 1.53,
-        "deltaPp": 0.02,
-        "mcapChangePct": 2.13,
+        "marketCapPrevUsd": 2450002659.008656,
+        "marketCapCurrUsd": 2470088763.131054,
+        "sharePrevPct": 1.54,
+        "shareCurrPct": 1.52,
+        "deltaPp": -0.02,
+        "mcapChangePct": 0.82,
         "rankPrev": 6,
         "rankCurr": 6,
         "rankChange": 0
       },
       {
-        "id": "meme-token",
-        "name": "Meme",
-        "marketCapPrevUsd": 17529093579.17125,
-        "marketCapCurrUsd": 17687018224.962658,
-        "sharePrevPct": 11,
-        "shareCurrPct": 10.99,
-        "deltaPp": -0.02,
-        "mcapChangePct": 0.9,
-        "rankPrev": 3,
-        "rankCurr": 3,
-        "rankChange": 0
-      },
-      {
         "id": "depin",
         "name": "DePIN",
-        "marketCapPrevUsd": 6336692633.267715,
-        "marketCapCurrUsd": 6344585380.192627,
-        "sharePrevPct": 3.98,
-        "shareCurrPct": 3.94,
+        "marketCapPrevUsd": 6312335635.0273285,
+        "marketCapCurrUsd": 6386166434.702719,
+        "sharePrevPct": 3.97,
+        "shareCurrPct": 3.93,
         "deltaPp": -0.04,
-        "mcapChangePct": 0.12,
+        "mcapChangePct": 1.17,
         "rankPrev": 5,
         "rankCurr": 5,
         "rankChange": 0
@@ -141,27 +141,27 @@
       {
         "id": "artificial-intelligence",
         "name": "AI",
-        "marketCapPrevUsd": 15348265050.873007,
-        "marketCapCurrUsd": 15317096699.539795,
-        "sharePrevPct": 9.63,
-        "shareCurrPct": 9.51,
-        "deltaPp": -0.12,
-        "mcapChangePct": -0.2,
+        "marketCapPrevUsd": 14918095034.978046,
+        "marketCapCurrUsd": 14968118290.391762,
+        "sharePrevPct": 9.38,
+        "shareCurrPct": 9.22,
+        "deltaPp": -0.16,
+        "mcapChangePct": 0.34,
         "rankPrev": 4,
         "rankCurr": 4,
         "rankChange": 0
       },
       {
-        "id": "decentralized-finance-defi",
-        "name": "DeFi",
-        "marketCapPrevUsd": 47431693655.33974,
-        "marketCapCurrUsd": 47661264106.600266,
-        "sharePrevPct": 29.77,
-        "shareCurrPct": 29.6,
-        "deltaPp": -0.17,
-        "mcapChangePct": 0.48,
-        "rankPrev": 2,
-        "rankCurr": 2,
+        "id": "meme-token",
+        "name": "Meme",
+        "marketCapPrevUsd": 17219880919.346256,
+        "marketCapCurrUsd": 17216288551.369026,
+        "sharePrevPct": 10.83,
+        "shareCurrPct": 10.61,
+        "deltaPp": -0.22,
+        "mcapChangePct": -0.02,
+        "rankPrev": 3,
+        "rankCurr": 3,
         "rankChange": 0
       }
     ],
@@ -171,91 +171,91 @@
         "windowDays": 1,
         "method": "derived-from-market_cap_change_24h",
         "derived": true,
-        "takenAt": "2026-12-09T02:02:50.271Z",
-        "prevTakenAt": "2026-12-08T02:02:50.271Z",
+        "takenAt": "2026-12-12T02:02:45.504Z",
+        "prevTakenAt": "2026-12-11T02:02:45.504Z",
         "universe": {
           "kind": "tracked-narratives",
           "tracked": 8,
           "missing": [],
           "skipped": 0
         },
-        "denominatorUsd": 161004575212.12244,
-        "prevDenominatorUsd": 159338483131.2349,
+        "denominatorUsd": 162340228943.05316,
+        "prevDenominatorUsd": 159016594716.8082,
         "rows": [
           {
             "id": "real-world-assets-rwa",
             "name": "RWA",
-            "marketCapPrevUsd": 67832578308.79124,
-            "marketCapCurrUsd": 68924852154.12283,
-            "sharePrevPct": 42.57,
-            "shareCurrPct": 42.81,
+            "marketCapPrevUsd": 67400059374.821846,
+            "marketCapCurrUsd": 69192106389.79335,
+            "sharePrevPct": 42.39,
+            "shareCurrPct": 42.62,
             "deltaPp": 0.24,
-            "mcapChangePct": 1.61,
+            "mcapChangePct": 2.66,
             "rankPrev": 1,
             "rankCurr": 1,
             "rankChange": 0
           },
           {
-            "id": "payment-solutions",
-            "name": "Payments",
-            "marketCapPrevUsd": 1357719031.2781265,
-            "marketCapCurrUsd": 1437313614.2528236,
-            "sharePrevPct": 0.85,
-            "shareCurrPct": 0.89,
-            "deltaPp": 0.04,
-            "mcapChangePct": 5.86,
-            "rankPrev": 7,
-            "rankCurr": 7,
+            "id": "decentralized-finance-defi",
+            "name": "DeFi",
+            "marketCapPrevUsd": 48262336595.17217,
+            "marketCapCurrUsd": 49565501406.096085,
+            "sharePrevPct": 30.35,
+            "shareCurrPct": 30.53,
+            "deltaPp": 0.18,
+            "mcapChangePct": 2.7,
+            "rankPrev": 2,
+            "rankCurr": 2,
             "rankChange": 0
           },
           {
             "id": "socialfi",
             "name": "Social",
-            "marketCapPrevUsd": 1083547285.7640712,
-            "marketCapCurrUsd": 1162055444.1206927,
-            "sharePrevPct": 0.68,
-            "shareCurrPct": 0.72,
-            "deltaPp": 0.04,
-            "mcapChangePct": 7.25,
+            "marketCapPrevUsd": 1108348246.1163478,
+            "marketCapCurrUsd": 1158184439.7029955,
+            "sharePrevPct": 0.7,
+            "shareCurrPct": 0.71,
+            "deltaPp": 0.02,
+            "mcapChangePct": 4.5,
             "rankPrev": 8,
             "rankCurr": 8,
             "rankChange": 0
           },
           {
+            "id": "payment-solutions",
+            "name": "Payments",
+            "marketCapPrevUsd": 1345536252.337556,
+            "marketCapCurrUsd": 1383774667.8661938,
+            "sharePrevPct": 0.85,
+            "shareCurrPct": 0.85,
+            "deltaPp": 0.01,
+            "mcapChangePct": 2.84,
+            "rankPrev": 7,
+            "rankCurr": 7,
+            "rankChange": 0
+          },
+          {
             "id": "gaming",
             "name": "Gaming",
-            "marketCapPrevUsd": 2418893586.749762,
-            "marketCapCurrUsd": 2470389588.330724,
-            "sharePrevPct": 1.52,
-            "shareCurrPct": 1.53,
-            "deltaPp": 0.02,
-            "mcapChangePct": 2.13,
+            "marketCapPrevUsd": 2450002659.008656,
+            "marketCapCurrUsd": 2470088763.131054,
+            "sharePrevPct": 1.54,
+            "shareCurrPct": 1.52,
+            "deltaPp": -0.02,
+            "mcapChangePct": 0.82,
             "rankPrev": 6,
             "rankCurr": 6,
             "rankChange": 0
           },
           {
-            "id": "meme-token",
-            "name": "Meme",
-            "marketCapPrevUsd": 17529093579.17125,
-            "marketCapCurrUsd": 17687018224.962658,
-            "sharePrevPct": 11,
-            "shareCurrPct": 10.99,
-            "deltaPp": -0.02,
-            "mcapChangePct": 0.9,
-            "rankPrev": 3,
-            "rankCurr": 3,
-            "rankChange": 0
-          },
-          {
             "id": "depin",
             "name": "DePIN",
-            "marketCapPrevUsd": 6336692633.267715,
-            "marketCapCurrUsd": 6344585380.192627,
-            "sharePrevPct": 3.98,
-            "shareCurrPct": 3.94,
+            "marketCapPrevUsd": 6312335635.0273285,
+            "marketCapCurrUsd": 6386166434.702719,
+            "sharePrevPct": 3.97,
+            "shareCurrPct": 3.93,
             "deltaPp": -0.04,
-            "mcapChangePct": 0.12,
+            "mcapChangePct": 1.17,
             "rankPrev": 5,
             "rankCurr": 5,
             "rankChange": 0
@@ -263,27 +263,27 @@
           {
             "id": "artificial-intelligence",
             "name": "AI",
-            "marketCapPrevUsd": 15348265050.873007,
-            "marketCapCurrUsd": 15317096699.539795,
-            "sharePrevPct": 9.63,
-            "shareCurrPct": 9.51,
-            "deltaPp": -0.12,
-            "mcapChangePct": -0.2,
+            "marketCapPrevUsd": 14918095034.978046,
+            "marketCapCurrUsd": 14968118290.391762,
+            "sharePrevPct": 9.38,
+            "shareCurrPct": 9.22,
+            "deltaPp": -0.16,
+            "mcapChangePct": 0.34,
             "rankPrev": 4,
             "rankCurr": 4,
             "rankChange": 0
           },
           {
-            "id": "decentralized-finance-defi",
-            "name": "DeFi",
-            "marketCapPrevUsd": 47431693655.33974,
-            "marketCapCurrUsd": 47661264106.600266,
-            "sharePrevPct": 29.77,
-            "shareCurrPct": 29.6,
-            "deltaPp": -0.17,
-            "mcapChangePct": 0.48,
-            "rankPrev": 2,
-            "rankCurr": 2,
+            "id": "meme-token",
+            "name": "Meme",
+            "marketCapPrevUsd": 17219880919.346256,
+            "marketCapCurrUsd": 17216288551.369026,
+            "sharePrevPct": 10.83,
+            "shareCurrPct": 10.61,
+            "deltaPp": -0.22,
+            "mcapChangePct": -0.02,
+            "rankPrev": 3,
+            "rankCurr": 3,
             "rankChange": 0
           }
         ],
@@ -318,38 +318,38 @@
       {
         "id": "real-world-assets-rwa",
         "name": "RWA",
-        "marketCapPrevUsd": 67832578308.79124,
-        "marketCapCurrUsd": 68924852154.12283,
-        "sharePrevPct": 42.57,
-        "shareCurrPct": 42.81,
+        "marketCapPrevUsd": 67400059374.821846,
+        "marketCapCurrUsd": 69192106389.79335,
+        "sharePrevPct": 42.39,
+        "shareCurrPct": 42.62,
         "deltaPp": 0.24,
-        "mcapChangePct": 1.61,
+        "mcapChangePct": 2.66,
         "rankPrev": 1,
         "rankCurr": 1,
         "rankChange": 0
       },
       {
-        "id": "payment-solutions",
-        "name": "Payments",
-        "marketCapPrevUsd": 1357719031.2781265,
-        "marketCapCurrUsd": 1437313614.2528236,
-        "sharePrevPct": 0.85,
-        "shareCurrPct": 0.89,
-        "deltaPp": 0.04,
-        "mcapChangePct": 5.86,
-        "rankPrev": 7,
-        "rankCurr": 7,
+        "id": "decentralized-finance-defi",
+        "name": "DeFi",
+        "marketCapPrevUsd": 48262336595.17217,
+        "marketCapCurrUsd": 49565501406.096085,
+        "sharePrevPct": 30.35,
+        "shareCurrPct": 30.53,
+        "deltaPp": 0.18,
+        "mcapChangePct": 2.7,
+        "rankPrev": 2,
+        "rankCurr": 2,
         "rankChange": 0
       },
       {
         "id": "socialfi",
         "name": "Social",
-        "marketCapPrevUsd": 1083547285.7640712,
-        "marketCapCurrUsd": 1162055444.1206927,
-        "sharePrevPct": 0.68,
-        "shareCurrPct": 0.72,
-        "deltaPp": 0.04,
-        "mcapChangePct": 7.25,
+        "marketCapPrevUsd": 1108348246.1163478,
+        "marketCapCurrUsd": 1158184439.7029955,
+        "sharePrevPct": 0.7,
+        "shareCurrPct": 0.71,
+        "deltaPp": 0.02,
+        "mcapChangePct": 4.5,
         "rankPrev": 8,
         "rankCurr": 8,
         "rankChange": 0
@@ -357,27 +357,27 @@
     ],
     "losers": [
       {
-        "id": "decentralized-finance-defi",
-        "name": "DeFi",
-        "marketCapPrevUsd": 47431693655.33974,
-        "marketCapCurrUsd": 47661264106.600266,
-        "sharePrevPct": 29.77,
-        "shareCurrPct": 29.6,
-        "deltaPp": -0.17,
-        "mcapChangePct": 0.48,
-        "rankPrev": 2,
-        "rankCurr": 2,
+        "id": "meme-token",
+        "name": "Meme",
+        "marketCapPrevUsd": 17219880919.346256,
+        "marketCapCurrUsd": 17216288551.369026,
+        "sharePrevPct": 10.83,
+        "shareCurrPct": 10.61,
+        "deltaPp": -0.22,
+        "mcapChangePct": -0.02,
+        "rankPrev": 3,
+        "rankCurr": 3,
         "rankChange": 0
       },
       {
         "id": "artificial-intelligence",
         "name": "AI",
-        "marketCapPrevUsd": 15348265050.873007,
-        "marketCapCurrUsd": 15317096699.539795,
-        "sharePrevPct": 9.63,
-        "shareCurrPct": 9.51,
-        "deltaPp": -0.12,
-        "mcapChangePct": -0.2,
+        "marketCapPrevUsd": 14918095034.978046,
+        "marketCapCurrUsd": 14968118290.391762,
+        "sharePrevPct": 9.38,
+        "shareCurrPct": 9.22,
+        "deltaPp": -0.16,
+        "mcapChangePct": 0.34,
         "rankPrev": 4,
         "rankCurr": 4,
         "rankChange": 0
@@ -385,12 +385,12 @@
       {
         "id": "depin",
         "name": "DePIN",
-        "marketCapPrevUsd": 6336692633.267715,
-        "marketCapCurrUsd": 6344585380.192627,
-        "sharePrevPct": 3.98,
-        "shareCurrPct": 3.94,
+        "marketCapPrevUsd": 6312335635.0273285,
+        "marketCapCurrUsd": 6386166434.702719,
+        "sharePrevPct": 3.97,
+        "shareCurrPct": 3.93,
         "deltaPp": -0.04,
-        "mcapChangePct": 0.12,
+        "mcapChangePct": 1.17,
         "rankPrev": 5,
         "rankCurr": 5,
         "rankChange": 0
@@ -407,9 +407,9 @@
     "retentionMedianPct": null,
     "available": false,
     "reason": "archive-accumulating",
-    "anchorDate": "2026-12-09",
-    "startDate": "2026-11-26",
-    "endDate": "2026-12-02",
+    "anchorDate": "2026-12-12",
+    "startDate": "2026-11-29",
+    "endDate": "2026-12-05",
     "horizonDays": 7,
     "bucketDays": 7,
     "engineReason": "empty-bucket",
@@ -436,8 +436,8 @@
         "retentionMedianPct": null,
         "available": false,
         "reason": "empty-cohort",
-        "cohortDate": "2026-11-09",
-        "targetDate": "2026-11-10",
+        "cohortDate": "2026-11-12",
+        "targetDate": "2026-11-13",
         "horizonDays": 1
       },
       {
@@ -450,8 +450,8 @@
         "retentionMedianPct": null,
         "available": false,
         "reason": "empty-cohort",
-        "cohortDate": "2026-11-09",
-        "targetDate": "2026-11-12",
+        "cohortDate": "2026-11-12",
+        "targetDate": "2026-11-15",
         "horizonDays": 3
       },
       {
@@ -464,8 +464,8 @@
         "retentionMedianPct": null,
         "available": false,
         "reason": "empty-cohort",
-        "cohortDate": "2026-11-09",
-        "targetDate": "2026-11-16",
+        "cohortDate": "2026-11-12",
+        "targetDate": "2026-11-19",
         "horizonDays": 7
       },
       {
@@ -478,8 +478,8 @@
         "retentionMedianPct": null,
         "available": false,
         "reason": "empty-cohort",
-        "cohortDate": "2026-11-09",
-        "targetDate": "2026-11-23",
+        "cohortDate": "2026-11-12",
+        "targetDate": "2026-11-26",
         "horizonDays": 14
       },
       {
@@ -492,8 +492,8 @@
         "retentionMedianPct": null,
         "available": false,
         "reason": "empty-cohort",
-        "cohortDate": "2026-11-09",
-        "targetDate": "2026-12-09",
+        "cohortDate": "2026-11-12",
+        "targetDate": "2026-12-12",
         "horizonDays": 30
       }
     ],
@@ -503,16 +503,16 @@
     "columns": [
       {
         "horizonDays": 7,
-        "startDate": "2026-11-26",
-        "endDate": "2026-12-02",
+        "startDate": "2026-11-29",
+        "endDate": "2026-12-05",
         "n": 0,
         "survivalRate": null,
         "available": false
       },
       {
         "horizonDays": 30,
-        "startDate": "2026-11-03",
-        "endDate": "2026-11-09",
+        "startDate": "2026-11-06",
+        "endDate": "2026-11-12",
         "n": 0,
         "survivalRate": null,
         "available": false
@@ -521,8 +521,8 @@
     "rows": [
       {
         "launchpad": "pump.fun",
-        "n": 77,
-        "sharePct": 88.51,
+        "n": 58,
+        "sharePct": 82.86,
         "cells": [
           {
             "horizonDays": 7,
@@ -540,8 +540,8 @@
       },
       {
         "launchpad": "PumpSwap",
-        "n": 4,
-        "sharePct": 4.6,
+        "n": 6,
+        "sharePct": 8.57,
         "cells": [
           {
             "horizonDays": 7,
@@ -558,28 +558,9 @@
         ]
       },
       {
-        "launchpad": "Meteora DAMM v2",
+        "launchpad": "Raydium LaunchLab",
         "n": 3,
-        "sharePct": 3.45,
-        "cells": [
-          {
-            "horizonDays": 7,
-            "n": 0,
-            "survivalRate": null,
-            "available": false
-          },
-          {
-            "horizonDays": 30,
-            "n": 0,
-            "survivalRate": null,
-            "available": false
-          }
-        ]
-      },
-      {
-        "launchpad": "Bags",
-        "n": 1,
-        "sharePct": 1.15,
+        "sharePct": 4.29,
         "cells": [
           {
             "horizonDays": 7,
@@ -597,8 +578,8 @@
       },
       {
         "launchpad": "Orca",
-        "n": 1,
-        "sharePct": 1.15,
+        "n": 2,
+        "sharePct": 2.86,
         "cells": [
           {
             "horizonDays": 7,
@@ -615,9 +596,9 @@
         ]
       },
       {
-        "launchpad": "Raydium CLMM",
+        "launchpad": "stonkfun",
         "n": 1,
-        "sharePct": 1.15,
+        "sharePct": 1.43,
         "cells": [
           {
             "horizonDays": 7,
@@ -636,60 +617,52 @@
     ]
   },
   "snapshot": {
-    "date": "2026-12-09",
+    "date": "2026-12-12",
     "pools": {
-      "total": 87,
-      "alive": 56,
-      "dormant": 31,
-      "aliveRatePct": 64.37,
+      "total": 70,
+      "alive": 41,
+      "dormant": 29,
+      "aliveRatePct": 58.57,
       "launchpads": [
         {
           "id": "pump.fun",
           "name": "pump.fun",
-          "n": 77,
-          "reserveUsd": 100135.41,
-          "volume24hUsd": 72464.15,
-          "sharePct": 88.51
+          "n": 58,
+          "reserveUsd": 77031.44,
+          "volume24hUsd": 54269.38,
+          "sharePct": 82.86
         },
         {
           "id": "PumpSwap",
           "name": "PumpSwap",
-          "n": 4,
-          "reserveUsd": 109400.19,
-          "volume24hUsd": 41719.63,
-          "sharePct": 4.6
+          "n": 6,
+          "reserveUsd": 1099696.26,
+          "volume24hUsd": 538031,
+          "sharePct": 8.57
         },
         {
-          "id": "Meteora DAMM v2",
-          "name": "Meteora DAMM v2",
+          "id": "Raydium LaunchLab",
+          "name": "Raydium LaunchLab",
           "n": 3,
-          "reserveUsd": 30890.97,
-          "volume24hUsd": 63004.22,
-          "sharePct": 3.45
-        },
-        {
-          "id": "Bags",
-          "name": "Bags",
-          "n": 1,
-          "reserveUsd": 267671.31,
-          "volume24hUsd": 180.57,
-          "sharePct": 1.15
+          "reserveUsd": 2781.64,
+          "volume24hUsd": 912.25,
+          "sharePct": 4.29
         },
         {
           "id": "Orca",
           "name": "Orca",
-          "n": 1,
-          "reserveUsd": 52726.31,
-          "volume24hUsd": 31.98,
-          "sharePct": 1.15
+          "n": 2,
+          "reserveUsd": 4.05,
+          "volume24hUsd": 25.02,
+          "sharePct": 2.86
         },
         {
-          "id": "Raydium CLMM",
-          "name": "Raydium CLMM",
+          "id": "stonkfun",
+          "name": "stonkfun",
           "n": 1,
-          "reserveUsd": 38168.27,
-          "volume24hUsd": 13124.07,
-          "sharePct": 1.15
+          "reserveUsd": 1760.53,
+          "volume24hUsd": 621.74,
+          "sharePct": 1.43
         }
       ],
       "liquidityBuckets": [
@@ -698,32 +671,32 @@
           "label": "$0",
           "minUsd": 0,
           "maxUsd": 1,
-          "n": 2,
-          "sharePct": 2.3
+          "n": 4,
+          "sharePct": 5.71
         },
         {
           "id": "lt1k",
           "label": "< $1k",
           "minUsd": 1,
           "maxUsd": 1000,
-          "n": 29,
-          "sharePct": 33.33
+          "n": 25,
+          "sharePct": 35.71
         },
         {
           "id": "1k-10k",
           "label": "$1k–10k",
           "minUsd": 1000,
           "maxUsd": 10000,
-          "n": 49,
-          "sharePct": 56.32
+          "n": 37,
+          "sharePct": 52.86
         },
         {
           "id": "10k-100k",
           "label": "$10k–100k",
           "minUsd": 10000,
           "maxUsd": 100000,
-          "n": 6,
-          "sharePct": 6.9
+          "n": 3,
+          "sharePct": 4.29
         },
         {
           "id": "gte100k",
@@ -731,7 +704,7 @@
           "minUsd": 100000,
           "maxUsd": null,
           "n": 1,
-          "sharePct": 1.15
+          "sharePct": 1.43
         }
       ],
       "thresholds": {
@@ -744,59 +717,59 @@
       "pagesRequested": 5,
       "pagesFetched": 5,
       "pageErrors": [],
-      "pools": 87,
-      "observedPools": 87,
-      "oldestCreatedAt": "2026-12-09T01:58:19.000Z",
-      "newestCreatedAt": "2026-12-09T02:01:29.000Z",
-      "spanMinutes": 3,
+      "pools": 70,
+      "observedPools": 70,
+      "oldestCreatedAt": "2026-12-12T01:59:28.000Z",
+      "newestCreatedAt": "2026-12-12T02:01:29.000Z",
+      "spanMinutes": 2,
       "perHourEstimate": null,
       "note": "new_pools only returns the latest creations; coverage is the creation-time span actually captured, not a full day.",
       "runs": [
         {
-          "at": "2026-12-09T02:03:00.751Z",
-          "pools": 87
+          "at": "2026-12-12T02:02:48.887Z",
+          "pools": 70
         }
       ]
     },
-    "checkedAt": "2026-12-09T02:02:49.111Z"
+    "checkedAt": "2026-12-12T02:02:44.142Z"
   },
   "global": {
-    "totalMarketCapUsd": 1761438949244.3154,
-    "volume24hUsd": 68330452481.90475,
-    "marketCapChange24hPct": -1.80006357473591,
-    "btcDominancePct": 54.491375610659034,
+    "totalMarketCapUsd": 1760112876114.3716,
+    "volume24hUsd": 64094550906.45878,
+    "marketCapChange24hPct": -2.381689012092556,
+    "btcDominancePct": 54.32037657129858,
     "source": "/global"
   },
   "headline": {
-    "text": "过去1天，RWA 板块份额 +0.24pp 至 42.81%，领跑；DeFi 份额 -0.17pp 至 29.6%；Solana 新池 7 日存活率数据不足。",
+    "text": "过去1天，RWA 板块份额 +0.24pp 至 42.62%，领跑；Meme 份额 -0.22pp 至 10.61%；Solana 新池 7 日存活率数据不足。",
     "gainer": {
       "id": "real-world-assets-rwa",
       "name": "RWA",
-      "marketCapPrevUsd": 67832578308.79124,
-      "marketCapCurrUsd": 68924852154.12283,
-      "sharePrevPct": 42.57,
-      "shareCurrPct": 42.81,
+      "marketCapPrevUsd": 67400059374.821846,
+      "marketCapCurrUsd": 69192106389.79335,
+      "sharePrevPct": 42.39,
+      "shareCurrPct": 42.62,
       "deltaPp": 0.24,
-      "mcapChangePct": 1.61,
+      "mcapChangePct": 2.66,
       "rankPrev": 1,
       "rankCurr": 1,
       "rankChange": 0
     },
     "loser": {
-      "id": "decentralized-finance-defi",
-      "name": "DeFi",
-      "marketCapPrevUsd": 47431693655.33974,
-      "marketCapCurrUsd": 47661264106.600266,
-      "sharePrevPct": 29.77,
-      "shareCurrPct": 29.6,
-      "deltaPp": -0.17,
-      "mcapChangePct": 0.48,
-      "rankPrev": 2,
-      "rankCurr": 2,
+      "id": "meme-token",
+      "name": "Meme",
+      "marketCapPrevUsd": 17219880919.346256,
+      "marketCapCurrUsd": 17216288551.369026,
+      "sharePrevPct": 10.83,
+      "shareCurrPct": 10.61,
+      "deltaPp": -0.22,
+      "mcapChangePct": -0.02,
+      "rankPrev": 3,
+      "rankCurr": 3,
       "rankChange": 0
     },
     "survival": null,
-    "trackedNarrativeMcapUsd": 161004575212.12244,
+    "trackedNarrativeMcapUsd": 162340228943.05316,
     "longTailMcapUsd": null,
     "longTailMcapAvailable": false,
     "mcapChange7dPct": null,
@@ -804,7 +777,7 @@
     "volumeChange7dPct": null,
     "newPools7d": null,
     "newPoolsChange7dPct": null,
-    "newPoolsObserved": 87,
+    "newPoolsObserved": 70,
     "newPoolsPerHourEstimate": null
   },
   "availability": {
@@ -861,8 +834,8 @@
   "ui": {
     "meta": {
       "edition": "001",
-      "date": "2026-12-09",
-      "generatedAt": "2026-12-09T02:02:49.111Z",
+      "date": "2026-12-12",
+      "generatedAt": "2026-12-12T02:02:44.142Z",
       "sample": false,
       "chain": "Solana",
       "windowDefault": "24h",
@@ -874,63 +847,63 @@
     "headline": {
       "longTailMcapUsd": null,
       "longTailMcapAvailable": false,
-      "trackedNarrativeMcapUsd": 161004575212.12244,
+      "trackedNarrativeMcapUsd": 162340228943.05316,
       "mcapChange7dPct": null,
       "volume24hUsd": null,
       "volumeChange7dPct": null,
       "newPools7d": null,
       "newPoolsChange7dPct": null,
-      "newPoolsObserved": 87
+      "newPoolsObserved": 70
     },
     "rotation": {
       "24h": [
         {
           "id": "real-world-assets-rwa",
           "name": "RWA",
-          "share": 42.81,
-          "prev": 42.57
-        },
-        {
-          "id": "payment-solutions",
-          "name": "Payments",
-          "share": 0.89,
-          "prev": 0.85
-        },
-        {
-          "id": "socialfi",
-          "name": "Social",
-          "share": 0.72,
-          "prev": 0.68
-        },
-        {
-          "id": "gaming",
-          "name": "Gaming",
-          "share": 1.53,
-          "prev": 1.52
-        },
-        {
-          "id": "meme-token",
-          "name": "Meme",
-          "share": 10.99,
-          "prev": 11
-        },
-        {
-          "id": "depin",
-          "name": "DePIN",
-          "share": 3.94,
-          "prev": 3.98
-        },
-        {
-          "id": "artificial-intelligence",
-          "name": "AI",
-          "share": 9.51,
-          "prev": 9.63
+          "share": 42.62,
+          "prev": 42.39
         },
         {
           "id": "decentralized-finance-defi",
           "name": "DeFi",
-          "share": 29.6,
-          "prev": 29.77
+          "share": 30.53,
+          "prev": 30.35
+        },
+        {
+          "id": "socialfi",
+          "name": "Social",
+          "share": 0.71,
+          "prev": 0.7
+        },
+        {
+          "id": "payment-solutions",
+          "name": "Payments",
+          "share": 0.85,
+          "prev": 0.85
+        },
+        {
+          "id": "gaming",
+          "name": "Gaming",
+          "share": 1.52,
+          "prev": 1.54
+        },
+        {
+          "id": "depin",
+          "name": "DePIN",
+          "share": 3.93,
+          "prev": 3.97
+        },
+        {
+          "id": "artificial-intelligence",
+          "name": "AI",
+          "share": 9.22,
+          "prev": 9.38
+        },
+        {
+          "id": "meme-token",
+          "name": "Meme",
+          "share": 10.61,
+          "prev": 10.83
         }
       ],
       "7d": [],
@@ -940,7 +913,7 @@
       "24h": {
         "available": true,
         "windowDays": 1,
-        "denominatorUsd": 161004575212.12244,
+        "denominatorUsd": 162340228943.05316,
         "denominatorLabel": "market_cap share within the 8 narrative categories"
       },
       "7d": {
@@ -970,7 +943,7 @@
         {
           "id": "pump.fun",
           "name": "pump.fun",
-          "n": 77,
+          "n": 58,
           "lambda": null,
           "k": null,
           "available": false
@@ -978,23 +951,15 @@
         {
           "id": "PumpSwap",
           "name": "PumpSwap",
-          "n": 4,
+          "n": 6,
           "lambda": null,
           "k": null,
           "available": false
         },
         {
-          "id": "Meteora DAMM v2",
-          "name": "Meteora DAMM v2",
+          "id": "Raydium LaunchLab",
+          "name": "Raydium LaunchLab",
           "n": 3,
-          "lambda": null,
-          "k": null,
-          "available": false
-        },
-        {
-          "id": "Bags",
-          "name": "Bags",
-          "n": 1,
           "lambda": null,
           "k": null,
           "available": false
@@ -1002,14 +967,14 @@
         {
           "id": "Orca",
           "name": "Orca",
-          "n": 1,
+          "n": 2,
           "lambda": null,
           "k": null,
           "available": false
         },
         {
-          "id": "Raydium CLMM",
-          "name": "Raydium CLMM",
+          "id": "stonkfun",
+          "name": "stonkfun",
           "n": 1,
           "lambda": null,
           "k": null,
