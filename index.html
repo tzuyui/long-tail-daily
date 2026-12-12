@@ -605,7 +605,7 @@ footer.foot{margin-top:96px;border-top:1px solid var(--hairline);padding:64px 0 
 <script>
 /* =====================================================================
    DATA BLOCK — embedded snapshot of data/fixtures/brief.live.json
-   (generated 2026-12-08T06:28:29.108Z, meta.sample = false).
+   (generated 2026-12-12T02:02:44.142Z, meta.sample = false).
 
    window.LTD_DATA = brief.live.json -> ui      (page contract)
    window.LTD_LIVE = same file, auxiliary blocks (availability, snapshot,
@@ -621,185 +621,440 @@ footer.foot{margin-top:96px;border-top:1px solid var(--hairline);padding:64px 0 
   "use strict";
 
   var SNAPSHOT = {
-    ui: {
-      meta: {
-        edition: "001",
-        date: "2026-12-08",
-        generatedAt: "2026-12-08T06:28:29.108Z",
-        sample: false,
-        chain: "Solana",
-        windowDefault: "24h",
-        shareBasis: "market cap",
-        shareBasisDetail: "share = category market_cap / sum of market_cap over the listed categories; a coin can sit in several categories, so this is not a share of total market cap",
-        shareBasisDenominator: "sum of market_cap over the listed categories",
-        complete: true
+    "ui": {
+      "meta": {
+        "edition": "001",
+        "date": "2026-12-12",
+        "generatedAt": "2026-12-12T02:02:44.142Z",
+        "sample": false,
+        "chain": "Solana",
+        "windowDefault": "24h",
+        "shareBasis": "market cap",
+        "shareBasisDetail": "share = category market_cap / sum of market_cap over the listed categories; a coin can sit in several categories, so this is not a share of total market cap",
+        "shareBasisDenominator": "sum of market_cap over the listed categories",
+        "complete": true
       },
-      headline: {
-        longTailMcapUsd: null,
-        longTailMcapAvailable: false,
-        trackedNarrativeMcapUsd: 161115421322.83676,
-        mcapChange7dPct: null,
-        volume24hUsd: null,
-        volumeChange7dPct: null,
-        newPools7d: null,
-        newPoolsChange7dPct: null,
-        newPoolsObserved: 354
+      "headline": {
+        "longTailMcapUsd": null,
+        "longTailMcapAvailable": false,
+        "trackedNarrativeMcapUsd": 162340228943.05316,
+        "mcapChange7dPct": null,
+        "volume24hUsd": null,
+        "volumeChange7dPct": null,
+        "newPools7d": null,
+        "newPoolsChange7dPct": null,
+        "newPoolsObserved": 70
       },
-      rotation: {
+      "rotation": {
         "24h": [
-          { id: "real-world-assets-rwa", name: "RWA", share: 42.26, prev: 29.59 },
-          { id: "socialfi", name: "Social", share: 0.69, prev: 0.84 },
-          { id: "payment-solutions", name: "Payments", share: 0.86, prev: 1.04 },
-          { id: "gaming", name: "Gaming", share: 1.52, prev: 1.81 },
-          { id: "depin", name: "DePIN", share: 3.98, prev: 4.8 },
-          { id: "artificial-intelligence", name: "AI", share: 9.72, prev: 11.33 },
-          { id: "meme-token", name: "Meme", share: 10.98, prev: 13.09 },
-          { id: "decentralized-finance-defi", name: "DeFi", share: 29.99, prev: 37.5 }
+          {
+            "id": "real-world-assets-rwa",
+            "name": "RWA",
+            "share": 42.62,
+            "prev": 42.39
+          },
+          {
+            "id": "decentralized-finance-defi",
+            "name": "DeFi",
+            "share": 30.53,
+            "prev": 30.35
+          },
+          {
+            "id": "socialfi",
+            "name": "Social",
+            "share": 0.71,
+            "prev": 0.7
+          },
+          {
+            "id": "payment-solutions",
+            "name": "Payments",
+            "share": 0.85,
+            "prev": 0.85
+          },
+          {
+            "id": "gaming",
+            "name": "Gaming",
+            "share": 1.52,
+            "prev": 1.54
+          },
+          {
+            "id": "depin",
+            "name": "DePIN",
+            "share": 3.93,
+            "prev": 3.97
+          },
+          {
+            "id": "artificial-intelligence",
+            "name": "AI",
+            "share": 9.22,
+            "prev": 9.38
+          },
+          {
+            "id": "meme-token",
+            "name": "Meme",
+            "share": 10.61,
+            "prev": 10.83
+          }
         ],
         "7d": [],
         "30d": []
       },
-      rotationWindows: {
+      "rotationWindows": {
         "24h": {
-          available: true,
-          windowDays: 1,
-          denominatorUsd: 161115421322.83676,
-          denominatorLabel: "market_cap share within the 8 narrative categories"
+          "available": true,
+          "windowDays": 1,
+          "denominatorUsd": 162340228943.05316,
+          "denominatorLabel": "market_cap share within the 8 narrative categories"
         },
         "7d": {
-          available: false,
-          windowDays: 7,
-          denominatorUsd: null,
-          denominatorLabel: null,
-          reason: "archive-accumulating",
-          earliestAvailableDate: "2026-12-15"
+          "available": false,
+          "windowDays": 7,
+          "denominatorUsd": null,
+          "denominatorLabel": null,
+          "reason": "archive-accumulating",
+          "earliestAvailableDate": "2026-12-15"
         },
         "30d": {
-          available: false,
-          windowDays: 30,
-          denominatorUsd: null,
-          denominatorLabel: null,
-          reason: "archive-accumulating",
-          earliestAvailableDate: "2027-01-07"
+          "available": false,
+          "windowDays": 30,
+          "denominatorUsd": null,
+          "denominatorLabel": null,
+          "reason": "archive-accumulating",
+          "earliestAvailableDate": "2027-01-07"
         }
       },
-      survival: {
-        horizonDays: 7,
-        aliveRule: "reserve >= $1,000 and (24h volume >= $100 or >= 1 txns)",
-        available: false,
-        reason: "empty-bucket",
-        earliestAvailableDate: "2026-12-15",
-        groups: [
-          { id: "pump.fun", name: "pump.fun", n: 279, lambda: null, k: null, available: false },
-          { id: "Meteora DAMM v2", name: "Meteora DAMM v2", n: 26, lambda: null, k: null, available: false },
-          { id: "Meteora DBC", name: "Meteora DBC", n: 22, lambda: null, k: null, available: false },
-          { id: "PumpSwap", name: "PumpSwap", n: 22, lambda: null, k: null, available: false },
-          { id: "Bags", name: "Bags", n: 2, lambda: null, k: null, available: false },
-          { id: "Raydium", name: "Raydium", n: 2, lambda: null, k: null, available: false },
-          { id: "Raydium LaunchLab", name: "Raydium LaunchLab", n: 1, lambda: null, k: null, available: false }
+      "survival": {
+        "horizonDays": 7,
+        "aliveRule": "reserve >= $1,000 and (24h volume >= $100 or >= 1 txns)",
+        "available": false,
+        "reason": "empty-bucket",
+        "earliestAvailableDate": "2026-12-15",
+        "groups": [
+          {
+            "id": "pump.fun",
+            "name": "pump.fun",
+            "n": 58,
+            "lambda": null,
+            "k": null,
+            "available": false
+          },
+          {
+            "id": "PumpSwap",
+            "name": "PumpSwap",
+            "n": 6,
+            "lambda": null,
+            "k": null,
+            "available": false
+          },
+          {
+            "id": "Raydium LaunchLab",
+            "name": "Raydium LaunchLab",
+            "n": 3,
+            "lambda": null,
+            "k": null,
+            "available": false
+          },
+          {
+            "id": "Orca",
+            "name": "Orca",
+            "n": 2,
+            "lambda": null,
+            "k": null,
+            "available": false
+          },
+          {
+            "id": "stonkfun",
+            "name": "stonkfun",
+            "n": 1,
+            "lambda": null,
+            "k": null,
+            "available": false
+          }
         ]
       }
     },
-    live: {
-      meta: {
-        keyed: true,
-        tier: "pro",
-        windowDays: 1,
-        prevTakenAt: "2026-12-07T06:28:29.945Z",
-        currTakenAt: "2026-12-08T06:28:29.945Z",
-        poolsThrough: "2026-12-08",
-        dataThrough: "2026-12-08",
-        thresholds: { minReserveUsd: 1000, minVolume24hUsd: 100, minTxns24h: 1 },
-        sources: {
-          coingecko: ["/coins/categories", "/global"],
-          geckoterminal: ["/networks/solana/new_pools", "/networks/solana/pools/{address}"]
+    "live": {
+      "meta": {
+        "keyed": true,
+        "tier": "pro",
+        "windowDays": 1,
+        "prevTakenAt": "2026-12-11T02:02:45.504Z",
+        "currTakenAt": "2026-12-12T02:02:45.504Z",
+        "poolsThrough": "2026-12-12",
+        "dataThrough": "2026-12-12",
+        "thresholds": {
+          "minReserveUsd": 1000,
+          "minVolume24hUsd": 100,
+          "minTxns24h": 1
         },
-        headlineText: "口径变动警示：RWA 24h 市值 +71.7395709854018%（+12.67pp），绝对值已超过 20%。24h 份额由 market_cap_change_24h 反推，变化可能来自分类重划或新纳入币，不能据此判定为轮动领先；Solana 新池 7 日存活率数据不足。",
-        anomaly: {
-          flagged: true,
-          thresholdPct: 20,
-          window: "24h",
-          categories: [
-            { id: "real-world-assets-rwa", name: "RWA", mcapChange24hPct: 71.7395709854018, deltaPp: 12.67 }
+        "sources": {
+          "coingecko": [
+            "/coins/categories",
+            "/global"
           ],
-          note: "24h prior share is derived as market_cap / (1 + market_cap_change_24h/100); a category moving 20%+ in 24h can produce share movement from reclassification or newly listed coins, not from rotation. Not a rotation-leadership signal."
+          "geckoterminal": [
+            "/networks/solana/new_pools",
+            "/networks/solana/pools/{address}"
+          ]
+        },
+        "headlineText": "过去1天，RWA 板块份额 +0.24pp 至 42.62%，领跑；Meme 份额 -0.22pp 至 10.61%；Solana 新池 7 日存活率数据不足。",
+        "anomaly": {
+          "flagged": false,
+          "thresholdPct": 20,
+          "window": "24h",
+          "categories": [],
+          "note": "24h prior share is derived as market_cap / (1 + market_cap_change_24h/100); a category moving 20%+ in 24h can produce share movement from reclassification or newly listed coins, not from rotation. Not a rotation-leadership signal."
         }
       },
-      rotation: {
-        basis: "market cap",
-        denominatorUsd: 161115421322.83676,
-        prevDenominatorUsd: 133983305523.8723,
-        denominatorLabel: "sum of market_cap of the 8 tracked narrative categories",
-        tracked: 8,
-        method: "derived-from-market_cap_change_24h",
-        methodNote: "prev = market_cap / (1 + market_cap_change_24h/100)"
+      "rotation": {
+        "basis": "market cap",
+        "denominatorUsd": 162340228943.05316,
+        "prevDenominatorUsd": 159016594716.8082,
+        "denominatorLabel": "sum of market_cap of the 8 tracked narrative categories",
+        "tracked": 8,
+        "method": "derived-from-market_cap_change_24h",
+        "methodNote": "prev = market_cap / (1 + market_cap_change_24h/100)"
       },
-      rotationRows: [
-        { id: "real-world-assets-rwa", name: "RWA", shareCurrPct: 42.26, sharePrevPct: 29.59, deltaPp: 12.67, mcapChangePct: 71.74, rankPrev: 2, rankCurr: 1 },
-        { id: "socialfi", name: "Social", shareCurrPct: 0.69, sharePrevPct: 0.84, deltaPp: -0.15, mcapChangePct: -1.14, rankPrev: 8, rankCurr: 8 },
-        { id: "payment-solutions", name: "Payments", shareCurrPct: 0.86, sharePrevPct: 1.04, deltaPp: -0.18, mcapChangePct: -0.92, rankPrev: 7, rankCurr: 7 },
-        { id: "gaming", name: "Gaming", shareCurrPct: 1.52, sharePrevPct: 1.81, deltaPp: -0.29, mcapChangePct: 1.01, rankPrev: 6, rankCurr: 6 },
-        { id: "depin", name: "DePIN", shareCurrPct: 3.98, sharePrevPct: 4.8, deltaPp: -0.81, mcapChangePct: -0.09, rankPrev: 5, rankCurr: 5 },
-        { id: "artificial-intelligence", name: "AI", shareCurrPct: 9.72, sharePrevPct: 11.33, deltaPp: -1.61, mcapChangePct: 3.12, rankPrev: 4, rankCurr: 4 },
-        { id: "meme-token", name: "Meme", shareCurrPct: 10.98, sharePrevPct: 13.09, deltaPp: -2.11, mcapChangePct: 0.85, rankPrev: 3, rankCurr: 3 },
-        { id: "decentralized-finance-defi", name: "DeFi", shareCurrPct: 29.99, sharePrevPct: 37.5, deltaPp: -7.51, mcapChangePct: -3.83, rankPrev: 1, rankCurr: 2 }
+      "rotationRows": [
+        {
+          "id": "real-world-assets-rwa",
+          "name": "RWA",
+          "shareCurrPct": 42.62,
+          "sharePrevPct": 42.39,
+          "deltaPp": 0.24,
+          "mcapChangePct": 2.66,
+          "rankPrev": 1,
+          "rankCurr": 1
+        },
+        {
+          "id": "decentralized-finance-defi",
+          "name": "DeFi",
+          "shareCurrPct": 30.53,
+          "sharePrevPct": 30.35,
+          "deltaPp": 0.18,
+          "mcapChangePct": 2.7,
+          "rankPrev": 2,
+          "rankCurr": 2
+        },
+        {
+          "id": "socialfi",
+          "name": "Social",
+          "shareCurrPct": 0.71,
+          "sharePrevPct": 0.7,
+          "deltaPp": 0.02,
+          "mcapChangePct": 4.5,
+          "rankPrev": 8,
+          "rankCurr": 8
+        },
+        {
+          "id": "payment-solutions",
+          "name": "Payments",
+          "shareCurrPct": 0.85,
+          "sharePrevPct": 0.85,
+          "deltaPp": 0.01,
+          "mcapChangePct": 2.84,
+          "rankPrev": 7,
+          "rankCurr": 7
+        },
+        {
+          "id": "gaming",
+          "name": "Gaming",
+          "shareCurrPct": 1.52,
+          "sharePrevPct": 1.54,
+          "deltaPp": -0.02,
+          "mcapChangePct": 0.82,
+          "rankPrev": 6,
+          "rankCurr": 6
+        },
+        {
+          "id": "depin",
+          "name": "DePIN",
+          "shareCurrPct": 3.93,
+          "sharePrevPct": 3.97,
+          "deltaPp": -0.04,
+          "mcapChangePct": 1.17,
+          "rankPrev": 5,
+          "rankCurr": 5
+        },
+        {
+          "id": "artificial-intelligence",
+          "name": "AI",
+          "shareCurrPct": 9.22,
+          "sharePrevPct": 9.38,
+          "deltaPp": -0.16,
+          "mcapChangePct": 0.34,
+          "rankPrev": 4,
+          "rankCurr": 4
+        },
+        {
+          "id": "meme-token",
+          "name": "Meme",
+          "shareCurrPct": 10.61,
+          "sharePrevPct": 10.83,
+          "deltaPp": -0.22,
+          "mcapChangePct": -0.02,
+          "rankPrev": 3,
+          "rankCurr": 3
+        }
       ],
-      global: {
-        totalMarketCapUsd: 1757744492420.5364,
-        volume24hUsd: 94801585882.72957,
-        marketCapChange24hPct: -2.003782706791472,
-        btcDominancePct: 54.32766271218637,
-        source: "/global"
+      "global": {
+        "totalMarketCapUsd": 1760112876114.3716,
+        "volume24hUsd": 64094550906.45878,
+        "marketCapChange24hPct": -2.381689012092556,
+        "btcDominancePct": 54.32037657129858,
+        "source": "/global"
       },
-      snapshot: {
-        date: "2026-12-08",
-        checkedAt: "2026-12-08T06:28:29.108Z",
-        pools: {
-          total: 354,
-          alive: 228,
-          dormant: 126,
-          aliveRatePct: 64.41,
-          launchpads: [
-            { id: "pump.fun", name: "pump.fun", n: 279, reserveUsd: 436752.42, volume24hUsd: 409004.89, sharePct: 78.81 },
-            { id: "Meteora DAMM v2", name: "Meteora DAMM v2", n: 26, reserveUsd: 28613.28, volume24hUsd: 23773.94, sharePct: 7.34 },
-            { id: "Meteora DBC", name: "Meteora DBC", n: 22, reserveUsd: 58503.97, volume24hUsd: 11545.03, sharePct: 6.21 },
-            { id: "PumpSwap", name: "PumpSwap", n: 22, reserveUsd: 316007.29, volume24hUsd: 658127.6, sharePct: 6.21 },
-            { id: "Bags", name: "Bags", n: 2, reserveUsd: 303480.38, volume24hUsd: 715.98, sharePct: 0.56 },
-            { id: "Raydium", name: "Raydium", n: 2, reserveUsd: 28.88, volume24hUsd: 0.67, sharePct: 0.56 },
-            { id: "Raydium LaunchLab", name: "Raydium LaunchLab", n: 1, reserveUsd: 3701.36, volume24hUsd: 624.21, sharePct: 0.28 }
+      "snapshot": {
+        "date": "2026-12-12",
+        "checkedAt": "2026-12-12T02:02:44.142Z",
+        "pools": {
+          "total": 70,
+          "alive": 41,
+          "dormant": 29,
+          "aliveRatePct": 58.57,
+          "launchpads": [
+            {
+              "id": "pump.fun",
+              "name": "pump.fun",
+              "n": 58,
+              "reserveUsd": 77031.44,
+              "volume24hUsd": 54269.38,
+              "sharePct": 82.86
+            },
+            {
+              "id": "PumpSwap",
+              "name": "PumpSwap",
+              "n": 6,
+              "reserveUsd": 1099696.26,
+              "volume24hUsd": 538031,
+              "sharePct": 8.57
+            },
+            {
+              "id": "Raydium LaunchLab",
+              "name": "Raydium LaunchLab",
+              "n": 3,
+              "reserveUsd": 2781.64,
+              "volume24hUsd": 912.25,
+              "sharePct": 4.29
+            },
+            {
+              "id": "Orca",
+              "name": "Orca",
+              "n": 2,
+              "reserveUsd": 4.05,
+              "volume24hUsd": 25.02,
+              "sharePct": 2.86
+            },
+            {
+              "id": "stonkfun",
+              "name": "stonkfun",
+              "n": 1,
+              "reserveUsd": 1760.53,
+              "volume24hUsd": 621.74,
+              "sharePct": 1.43
+            }
           ],
-          liquidityBuckets: [
-            { id: "zero", label: "$0", n: 39, sharePct: 11.02 },
-            { id: "lt1k", label: "< $1k", n: 87, sharePct: 24.58 },
-            { id: "1k-10k", label: "$1k–10k", n: 208, sharePct: 58.76 },
-            { id: "10k-100k", label: "$10k–100k", n: 19, sharePct: 5.37 },
-            { id: "gte100k", label: "≥ $100k", n: 1, sharePct: 0.28 }
+          "liquidityBuckets": [
+            {
+              "id": "zero",
+              "label": "$0",
+              "n": 4,
+              "sharePct": 5.71
+            },
+            {
+              "id": "lt1k",
+              "label": "< $1k",
+              "n": 25,
+              "sharePct": 35.71
+            },
+            {
+              "id": "1k-10k",
+              "label": "$1k–10k",
+              "n": 37,
+              "sharePct": 52.86
+            },
+            {
+              "id": "10k-100k",
+              "label": "$10k–100k",
+              "n": 3,
+              "sharePct": 4.29
+            },
+            {
+              "id": "gte100k",
+              "label": "≥ $100k",
+              "n": 1,
+              "sharePct": 1.43
+            }
           ],
-          thresholds: { minReserveUsd: 1000, minVolume24hUsd: 100, minTxns24h: 1 }
+          "thresholds": {
+            "minReserveUsd": 1000,
+            "minVolume24hUsd": 100,
+            "minTxns24h": 1
+          }
         },
-        coverage: {
-          pagesRequested: 5,
-          pagesFetched: 5,
-          pageErrors: [],
-          pools: 354,
-          observedPools: 354,
-          oldestCreatedAt: "2026-12-08T05:27:30.000Z",
-          newestCreatedAt: "2026-12-08T06:27:14.000Z",
-          spanMinutes: 60,
-          perHourEstimate: 354,
-          note: "Same-day runs are unioned by pool address; coverage is recomputed over the union."
+        "coverage": {
+          "pagesRequested": 5,
+          "pagesFetched": 5,
+          "pageErrors": [],
+          "pools": 70,
+          "observedPools": 70,
+          "oldestCreatedAt": "2026-12-12T01:59:28.000Z",
+          "newestCreatedAt": "2026-12-12T02:01:29.000Z",
+          "spanMinutes": 2,
+          "perHourEstimate": null,
+          "note": "new_pools only returns the latest creations; coverage is the creation-time span actually captured, not a full day."
         }
       },
-      availability: {
-        "rotation.24h": { available: true, source: "/coins/categories", method: "derived-from-market_cap_change_24h", note: "prev = market_cap / (1 + market_cap_change_24h/100)" },
-        "rotation.7d": { available: false, reason: "archive-accumulating", earliestAvailableDate: "2026-12-15" },
-        "rotation.30d": { available: false, reason: "archive-accumulating", earliestAvailableDate: "2027-01-07" },
-        "survival.7d": { available: false, reason: "archive-accumulating", engineReason: "empty-bucket", earliestAvailableDate: "2026-12-15", method: "bucket cohort: pools created in the 7 days ending 7 days ago, observed on their day-7" },
-        "survival.30d": { available: false, earliestAvailableDate: "2027-01-07", method: "same bucket method with a 30-day horizon" },
-        newPools7d: { available: false, reason: "archive-accumulating", earliestAvailableDate: "2026-12-15", note: "new_pools only exposes the latest creations; a true 7-day total needs daily archives" },
-        longTailMcap: { available: false, reason: "definition-pending", note: "The public /global total_market_cap is not comparable with the sum of the top 500 coins (it is lower), so a naive subtraction gives 0. A dedicated long-tail universe definition is needed before publishing this KPI." },
-        mcapChange7dPct: { available: false, reason: "archive-accumulating", earliestAvailableDate: "2026-12-15" },
-        volumeChange7dPct: { available: false, reason: "archive-accumulating", earliestAvailableDate: "2026-12-15" }
+      "availability": {
+        "rotation.24h": {
+          "available": true,
+          "source": "/coins/categories",
+          "method": "derived-from-market_cap_change_24h",
+          "note": "prev = market_cap / (1 + market_cap_change_24h/100)"
+        },
+        "rotation.7d": {
+          "available": false,
+          "reason": "archive-accumulating",
+          "earliestAvailableDate": "2026-12-15"
+        },
+        "rotation.30d": {
+          "available": false,
+          "reason": "archive-accumulating",
+          "earliestAvailableDate": "2027-01-07"
+        },
+        "survival.7d": {
+          "available": false,
+          "reason": "archive-accumulating",
+          "engineReason": "empty-bucket",
+          "earliestAvailableDate": "2026-12-15",
+          "method": "bucket cohort: pools created in the 7 days ending 7 days ago, observed on their day-7"
+        },
+        "survival.30d": {
+          "available": false,
+          "earliestAvailableDate": "2027-01-07",
+          "method": "same bucket method with a 30-day horizon"
+        },
+        "newPools7d": {
+          "available": false,
+          "reason": "archive-accumulating",
+          "earliestAvailableDate": "2026-12-15",
+          "note": "new_pools only exposes the latest creations; a true 7-day total needs daily archives"
+        },
+        "longTailMcap": {
+          "available": false,
+          "reason": "definition-pending",
+          "note": "The public /global total_market_cap is not comparable with the sum of the top 500 coins (it is lower), so a naive subtraction gives 0. A dedicated long-tail universe definition is needed before publishing this KPI."
+        },
+        "mcapChange7dPct": {
+          "available": false,
+          "reason": "archive-accumulating",
+          "earliestAvailableDate": "2026-12-15"
+        },
+        "volumeChange7dPct": {
+          "available": false,
+          "reason": "archive-accumulating",
+          "earliestAvailableDate": "2026-12-15"
+        }
       }
     }
   };
